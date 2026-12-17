@@ -1,0 +1,517 @@
+{
+  "n_5wave_players": 21048,
+  "pooled_q0_q4_eval": {
+    "cv_r2": 0.2728,
+    "cv_mae": 60.0,
+    "n_rows": 21048
+  },
+  "pooled_q0_q4_roi": {
+    "opening_acc": 23.06,
+    "opening_blunder_rate": 0.97,
+    "middlegame_acc": 7.11,
+    "major_blunder_rate": 5.41,
+    "quiet_miss_gap": 2.21,
+    "endgame_acc": 0.0,
+    "endgame_blunder_rate": 1.61,
+    "winning_conversion_pct": 3.28,
+    "resilience_save_pct": 0.0,
+    "premature_resign_rate": 3.78,
+    "impulsive_blunder_rate": 0.0,
+    "time_trouble_collapse": 0.23,
+    "tempo_contagion_rho": 0.0,
+    "strategic_drift_per_game": 0.0,
+    "mean_tension": 11.16,
+    "fragility_blunder_lift": 0.0,
+    "entropy_1600": 11.46,
+    "surprisal_1600": 12.96,
+    "top1_1600": 0.0,
+    "blindspot_1600": 2.22,
+    "beginner_magnet_rate": 5.38
+  },
+  "granger_6m": [
+    {
+      "metric": "opening_acc",
+      "partial_r": 0.0523,
+      "p_value": 3.27e-14,
+      "future_elo_per_sd": 3.14
+    },
+    {
+      "metric": "surprisal_1600",
+      "partial_r": -0.0461,
+      "p_value": 2.13e-11,
+      "future_elo_per_sd": -2.77
+    },
+    {
+      "metric": "opening_blunder_rate",
+      "partial_r": -0.0344,
+      "p_value": 6.05e-07,
+      "future_elo_per_sd": -2.07
+    },
+    {
+      "metric": "blindspot_1600",
+      "partial_r": -0.0323,
+      "p_value": 2.69e-06,
+      "future_elo_per_sd": -1.94
+    },
+    {
+      "metric": "top1_1600",
+      "partial_r": 0.0279,
+      "p_value": 5.11e-05,
+      "future_elo_per_sd": 1.68
+    },
+    {
+      "metric": "beginner_magnet_rate",
+      "partial_r": -0.0279,
+      "p_value": 5.17e-05,
+      "future_elo_per_sd": -1.68
+    },
+    {
+      "metric": "tempo_contagion_rho",
+      "partial_r": 0.0277,
+      "p_value": 5.77e-05,
+      "future_elo_per_sd": 1.67
+    },
+    {
+      "metric": "resilience_save_pct",
+      "partial_r": -0.0269,
+      "p_value": 9.63e-05,
+      "future_elo_per_sd": -1.62
+    },
+    {
+      "metric": "major_blunder_rate",
+      "partial_r": -0.024,
+      "p_value": 0.000507,
+      "future_elo_per_sd": -1.44
+    },
+    {
+      "metric": "quiet_miss_gap",
+      "partial_r": -0.0213,
+      "p_value": 0.00201,
+      "future_elo_per_sd": -1.28
+    },
+    {
+      "metric": "entropy_1600",
+      "partial_r": 0.0193,
+      "p_value": 0.00502,
+      "future_elo_per_sd": 1.16
+    },
+    {
+      "metric": "mean_tension",
+      "partial_r": 0.0141,
+      "p_value": 0.0407,
+      "future_elo_per_sd": 0.85
+    },
+    {
+      "metric": "middlegame_acc",
+      "partial_r": 0.0137,
+      "p_value": 0.0475,
+      "future_elo_per_sd": 0.82
+    },
+    {
+      "metric": "premature_resign_rate",
+      "partial_r": 0.0123,
+      "p_value": 0.0816,
+      "future_elo_per_sd": 0.73
+    },
+    {
+      "metric": "endgame_blunder_rate",
+      "partial_r": 0.0117,
+      "p_value": 0.0889,
+      "future_elo_per_sd": 0.7
+    },
+    {
+      "metric": "endgame_acc",
+      "partial_r": -0.0109,
+      "p_value": 0.113,
+      "future_elo_per_sd": -0.66
+    },
+    {
+      "metric": "impulsive_blunder_rate",
+      "partial_r": 0.0107,
+      "p_value": 0.12,
+      "future_elo_per_sd": 0.64
+    },
+    {
+      "metric": "winning_conversion_pct",
+      "partial_r": -0.0078,
+      "p_value": 0.258,
+      "future_elo_per_sd": -0.47
+    },
+    {
+      "metric": "time_trouble_collapse",
+      "partial_r": 0.0057,
+      "p_value": 0.513,
+      "future_elo_per_sd": 0.34
+    },
+    {
+      "metric": "strategic_drift_per_game",
+      "partial_r": 0.0017,
+      "p_value": 0.807,
+      "future_elo_per_sd": 0.1
+    },
+    {
+      "metric": "fragility_blunder_lift",
+      "partial_r": -0.0003,
+      "p_value": 0.969,
+      "future_elo_per_sd": -0.02
+    }
+  ],
+  "granger_3m_stacked": [
+    {
+      "metric": "opening_acc",
+      "partial_r": 0.0418,
+      "p_value": 8.5e-26,
+      "future_elo_per_sd": 2.17,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "blindspot_1600",
+      "partial_r": -0.0306,
+      "p_value": 1.41e-14,
+      "future_elo_per_sd": -1.59,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "major_blunder_rate",
+      "partial_r": -0.0296,
+      "p_value": 9.99e-14,
+      "future_elo_per_sd": -1.54,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "surprisal_1600",
+      "partial_r": -0.029,
+      "p_value": 3.17e-13,
+      "future_elo_per_sd": -1.51,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "opening_blunder_rate",
+      "partial_r": -0.0279,
+      "p_value": 2.39e-12,
+      "future_elo_per_sd": -1.45,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "middlegame_acc",
+      "partial_r": 0.0251,
+      "p_value": 3.03e-10,
+      "future_elo_per_sd": 1.3,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "top1_1600",
+      "partial_r": 0.0203,
+      "p_value": 3.24e-07,
+      "future_elo_per_sd": 1.06,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "beginner_magnet_rate",
+      "partial_r": -0.017,
+      "p_value": 1.92e-05,
+      "future_elo_per_sd": -0.89,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "winning_conversion_pct",
+      "partial_r": 0.0096,
+      "p_value": 0.0157,
+      "future_elo_per_sd": 0.5,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "time_trouble_collapse",
+      "partial_r": 0.0094,
+      "p_value": 0.0703,
+      "future_elo_per_sd": 0.48,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "impulsive_blunder_rate",
+      "partial_r": -0.0077,
+      "p_value": 0.0542,
+      "future_elo_per_sd": -0.4,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "quiet_miss_gap",
+      "partial_r": -0.0074,
+      "p_value": 0.0615,
+      "future_elo_per_sd": -0.39,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "tempo_contagion_rho",
+      "partial_r": 0.0073,
+      "p_value": 0.0656,
+      "future_elo_per_sd": 0.38,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "endgame_blunder_rate",
+      "partial_r": -0.0068,
+      "p_value": 0.0876,
+      "future_elo_per_sd": -0.35,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "mean_tension",
+      "partial_r": 0.0052,
+      "p_value": 0.192,
+      "future_elo_per_sd": 0.27,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "entropy_1600",
+      "partial_r": 0.0042,
+      "p_value": 0.291,
+      "future_elo_per_sd": 0.22,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "resilience_save_pct",
+      "partial_r": 0.0041,
+      "p_value": 0.306,
+      "future_elo_per_sd": 0.21,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "endgame_acc",
+      "partial_r": 0.0037,
+      "p_value": 0.355,
+      "future_elo_per_sd": 0.19,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "fragility_blunder_lift",
+      "partial_r": -0.0025,
+      "p_value": 0.537,
+      "future_elo_per_sd": -0.13,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "premature_resign_rate",
+      "partial_r": 0.0006,
+      "p_value": 0.881,
+      "future_elo_per_sd": 0.03,
+      "n_transitions": 63144
+    },
+    {
+      "metric": "strategic_drift_per_game",
+      "partial_r": 0.0003,
+      "p_value": 0.942,
+      "future_elo_per_sd": 0.02,
+      "n_transitions": 63144
+    }
+  ],
+  "pre_breakout_counts": {
+    "breakout": 411,
+    "stayed_flat": 6448
+  },
+  "pre_breakout_table": [
+    {
+      "metric": "opening_blunder_rate",
+      "pre_breakout_median_d02": -0.785,
+      "stayed_flat_median_d02": -0.3888,
+      "cohens_d": -0.23,
+      "p_value": 1.62e-05
+    },
+    {
+      "metric": "opening_acc",
+      "pre_breakout_median_d02": 0.3444,
+      "stayed_flat_median_d02": 0.1249,
+      "cohens_d": 0.198,
+      "p_value": 0.000123
+    },
+    {
+      "metric": "surprisal_1600",
+      "pre_breakout_median_d02": -0.043,
+      "stayed_flat_median_d02": -0.0096,
+      "cohens_d": -0.196,
+      "p_value": 0.000313
+    },
+    {
+      "metric": "impulsive_blunder_rate",
+      "pre_breakout_median_d02": 0.082,
+      "stayed_flat_median_d02": -0.0266,
+      "cohens_d": 0.159,
+      "p_value": 0.0105
+    },
+    {
+      "metric": "blindspot_1600",
+      "pre_breakout_median_d02": -0.5246,
+      "stayed_flat_median_d02": -0.1295,
+      "cohens_d": -0.146,
+      "p_value": 0.0042
+    },
+    {
+      "metric": "top1_1600",
+      "pre_breakout_median_d02": 0.875,
+      "stayed_flat_median_d02": 0.1412,
+      "cohens_d": 0.133,
+      "p_value": 0.016
+    },
+    {
+      "metric": "time_trouble_collapse",
+      "pre_breakout_median_d02": 1.5803,
+      "stayed_flat_median_d02": 0.6262,
+      "cohens_d": 0.11,
+      "p_value": 0.215
+    },
+    {
+      "metric": "quiet_miss_gap",
+      "pre_breakout_median_d02": -0.5368,
+      "stayed_flat_median_d02": -0.1216,
+      "cohens_d": -0.099,
+      "p_value": 0.0418
+    },
+    {
+      "metric": "fragility_blunder_lift",
+      "pre_breakout_median_d02": 0.0027,
+      "stayed_flat_median_d02": -0.0007,
+      "cohens_d": 0.088,
+      "p_value": 0.168
+    },
+    {
+      "metric": "winning_conversion_pct",
+      "pre_breakout_median_d02": 1.5152,
+      "stayed_flat_median_d02": 2.381,
+      "cohens_d": -0.084,
+      "p_value": 0.228
+    },
+    {
+      "metric": "premature_resign_rate",
+      "pre_breakout_median_d02": 0.0,
+      "stayed_flat_median_d02": 0.0,
+      "cohens_d": -0.08,
+      "p_value": 0.0165
+    },
+    {
+      "metric": "resilience_save_pct",
+      "pre_breakout_median_d02": -2.2222,
+      "stayed_flat_median_d02": -0.8333,
+      "cohens_d": -0.077,
+      "p_value": 0.183
+    },
+    {
+      "metric": "major_blunder_rate",
+      "pre_breakout_median_d02": -0.4206,
+      "stayed_flat_median_d02": -0.3034,
+      "cohens_d": -0.065,
+      "p_value": 0.14
+    },
+    {
+      "metric": "endgame_blunder_rate",
+      "pre_breakout_median_d02": 0.1471,
+      "stayed_flat_median_d02": -0.2151,
+      "cohens_d": 0.064,
+      "p_value": 0.0803
+    },
+    {
+      "metric": "entropy_1600",
+      "pre_breakout_median_d02": -0.0095,
+      "stayed_flat_median_d02": -0.0024,
+      "cohens_d": -0.06,
+      "p_value": 0.23
+    },
+    {
+      "metric": "endgame_acc",
+      "pre_breakout_median_d02": -0.4197,
+      "stayed_flat_median_d02": -0.1426,
+      "cohens_d": -0.054,
+      "p_value": 0.0858
+    },
+    {
+      "metric": "strategic_drift_per_game",
+      "pre_breakout_median_d02": 0.0023,
+      "stayed_flat_median_d02": 0.0067,
+      "cohens_d": -0.05,
+      "p_value": 0.344
+    },
+    {
+      "metric": "mean_tension",
+      "pre_breakout_median_d02": 0.0158,
+      "stayed_flat_median_d02": -0.0273,
+      "cohens_d": 0.045,
+      "p_value": 0.236
+    },
+    {
+      "metric": "tempo_contagion_rho",
+      "pre_breakout_median_d02": 0.0049,
+      "stayed_flat_median_d02": 0.0011,
+      "cohens_d": 0.039,
+      "p_value": 0.541
+    },
+    {
+      "metric": "beginner_magnet_rate",
+      "pre_breakout_median_d02": -0.1884,
+      "stayed_flat_median_d02": -0.0206,
+      "cohens_d": -0.025,
+      "p_value": 0.239
+    },
+    {
+      "metric": "middlegame_acc",
+      "pre_breakout_median_d02": 0.2439,
+      "stayed_flat_median_d02": 0.1007,
+      "cohens_d": -0.02,
+      "p_value": 0.86
+    }
+  ],
+  "matched_same_opponent_climbers": [
+    {
+      "metric": "opening_acc",
+      "n_pairs": 4087,
+      "mean_Q0": 87.714,
+      "mean_Q4_same_opp": 88.4,
+      "mean_diff": 0.686,
+      "cohens_d": 0.14,
+      "p_value": 1.47e-12
+    },
+    {
+      "metric": "opening_blunder_rate",
+      "n_pairs": 4087,
+      "mean_Q0": 7.227,
+      "mean_Q4_same_opp": 6.724,
+      "mean_diff": -0.503,
+      "cohens_d": -0.076,
+      "p_value": 0.00017
+    },
+    {
+      "metric": "middlegame_acc",
+      "n_pairs": 4072,
+      "mean_Q0": 84.905,
+      "mean_Q4_same_opp": 84.761,
+      "mean_diff": -0.144,
+      "cohens_d": -0.026,
+      "p_value": 0.312
+    },
+    {
+      "metric": "major_blunder_rate",
+      "n_pairs": 4087,
+      "mean_Q0": 7.417,
+      "mean_Q4_same_opp": 8.059,
+      "mean_diff": 0.642,
+      "cohens_d": 0.157,
+      "p_value": 6.46e-14
+    },
+    {
+      "metric": "quiet_miss_gap",
+      "n_pairs": 4055,
+      "mean_Q0": 5.147,
+      "mean_Q4_same_opp": 4.887,
+      "mean_diff": -0.26,
+      "cohens_d": -0.029,
+      "p_value": 0.0556
+    },
+    {
+      "metric": "mean_tension",
+      "n_pairs": 4072,
+      "mean_Q0": 7.382,
+      "mean_Q4_same_opp": 7.467,
+      "mean_diff": 0.086,
+      "cohens_d": 0.074,
+      "p_value": 4.79e-05
+    }
+  ]
+}

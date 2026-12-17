@@ -1,0 +1,15 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.5.0
+git+https://github.com/CSSLab/maia3.git@1e13597c42d4858b7cfd7cfdae01e297263364b2
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+python-multipart>=0.0.12
+httpx>=0.27.0
+python-chess==1.999
+chess>=1.11.0
+networkx>=3.4.0
+numpy>=2.0.0
+scipy>=1.14.0
+scikit-learn>=1.5.0
+rank-bm25>=0.2.2

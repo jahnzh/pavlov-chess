@@ -1,0 +1,14 @@
+services:
+  caissa-lab:
+    build: .
+    container_name: caissa-lab
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - caissa_data:/app/backend/data
+    environment:
+      - CAISSA_PORT=8000
+
+volumes:
+  caissa_data:

@@ -1,0 +1,31 @@
+# Python & virtualenv
+__pycache__/
+*.py[cod]
+backend/.venv/
+backend/data/
+*.db
+*.db-*
+*.sqlite*
+*.pgn
+*.ndjson
+*.pem
+*.key
+backend/bin/stockfish
+*.egg-info/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Experiments temporary datasets & caches
+experiments/data/
+experiments/*/data/
+*.pyc
+
+# OS / Editor
+.DS_Store
+.env
+.env.*
+*.log

@@ -1,0 +1,50 @@
+# Pavlov
+
+Pavlov is a self-hosted chess trainer for desktop and mobile. It imports your games from Lichess, Chess.com or PGN and turns positions from those games into spaced reviews.
+
+## Review a game
+
+Open Game Studio and select a move in the Coach Brief. Hover over a linked observation for the supporting numbers, or tap it on mobile. Standout moves show the resulting board. Suggestions take you back to the decision. A piece comparison opens Piece Impact and shows how much each piece contributed relative to its usual material value.
+
+Stockfish evaluates the position. Maia predicts moves a player at a given rating might choose. When Maia’s first choice costs at least eight percentage points of estimated winning chances, the chart marks the position with a diamond. Insights tracks how often you chose Stockfish’s move, Maia’s move or an alternative.
+
+## Train
+
+- **Resist the Bait** lets you practice finding a stronger response to a tempting move from your games.
+- **Opening Explorer** combines your games, online databases and Polyglot books. Compare candidate moves against Maia’s likely replies at a chosen rating.
+- **Trainer** schedules puzzle and repertoire reviews using FSRS.
+- **Sparring** lets you play Maia or Stockfish from the opening or a position you want to retry.
+
+## Run locally
+
+Use Python 3.12, Node.js 22, Git and Stockfish 19. Install the Stockfish executable for your CPU at `backend/bin/stockfish`, or set `CAISSA_STOCKFISH_PATH` to its absolute path.
+
+```bash
+git clone https://github.com/jahnzh/pavlov-chess.git
+cd pavlov-chess
+python3.12 -m venv backend/.venv
+backend/.venv/bin/python -m pip install -r backend/requirements.txt
+(cd frontend && npm ci)
+HOST=127.0.0.1 ./dev.sh --build
+```
+
+Open [Pavlov on localhost](http://127.0.0.1:8000) and create the first administrator account before sharing access. Admins can invite other users. In Sync & Setup, connect a chess account or import a PGN. The first Maia analysis needs internet access to download the model. The optional Lichess puzzle importer uses curl and zstd.
+
+### Docker Compose
+
+The Dockerfile targets x86-64 Linux and downloads Stockfish during the build. Run `docker compose up -d --build` and open the same local address. Compose stores app data in the `caissa_data` volume.
+
+### Data and optional services
+
+Account data, games, settings, reviews, and uploaded books live under `backend/data/`. Keep this directory private. Full database backups may include API keys and sync tokens. The built-in Coach Brief works without a language model. If you enable an external AI coach, position and game context may be sent to the configured provider.
+
+## Development
+
+Run `./dev.sh --dev` for FastAPI and the Vite dev server. Run these checks from the repository root.
+
+```bash
+(cd backend && .venv/bin/python -m unittest discover -s tests)
+(cd frontend && npm run build)
+```
+
+See the notes on [analysis](docs/research/beyond-stockfish-analysis.md), [opening practice](docs/research/opening-pedagogy-and-adaptive-gamification.md) and [board design](docs/research/tactile-chess-ux-design-system.md).

@@ -1,0 +1,549 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --surface-0: #0b0d11;
+  --surface-1: #12151c;
+  --surface-2: #181c26;
+  --surface-3: #202634;
+  --hairline: rgba(255, 255, 255, 0.075);
+  --hairline-strong: rgba(255, 255, 255, 0.14);
+  --ink-primary: #eef1f6;
+  --ink-muted: #8b95a7;
+  --chart-grid: rgba(255, 255, 255, 0.12);
+  --scrubber-ink: #eef1f6;
+  --shadow-card: none;
+  --captured-black-fill: #252b38;
+  --captured-black-stroke: #cbd5e1;
+  --captured-black-detail: #e2e8f0;
+  --captured-black-shadow: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.55));
+}
+
+html.light {
+  color-scheme: light;
+  --surface-0: #f6f5f1;
+  --surface-1: #ffffff;
+  --surface-2: #f0eee8;
+  --surface-3: #e6e3da;
+  --hairline: rgba(15, 23, 42, 0.09);
+  --hairline-strong: rgba(15, 23, 42, 0.16);
+  --ink-primary: #0f172a;
+  --ink-muted: #475569;
+  --chart-grid: rgba(15, 23, 42, 0.14);
+  --scrubber-ink: #0f172a;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --captured-black-fill: #1b1d22;
+  --captured-black-stroke: #0b0d11;
+  --captured-black-detail: #e2e8f0;
+  --captured-black-shadow: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background: var(--surface-0);
+  color: var(--ink-primary);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-1 {
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-2 {
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+}
+
+.surface-3 {
+  background: var(--surface-3);
+  border: 1px solid var(--hairline-strong);
+}
+
+.safe-pb {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top);
+}
+
+.chess-board-surface {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@keyframes caissa-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-caissa-shake {
+  animation: caissa-shake 260ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes caissa-pop {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  60% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-caissa-pop {
+  animation: caissa-pop 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes caissa-ripple {
+  0% { transform: scale(0.32); opacity: 0.92; }
+  100% { transform: scale(1.78); opacity: 0; }
+}
+
+.animate-caissa-ripple {
+  animation: caissa-ripple 580ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes caissa-spark {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx, 0px), var(--dy, -20px)) scale(0.2); opacity: 0; }
+}
+
+.animate-caissa-spark {
+  animation: caissa-spark 540ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes caissa-piece-pop {
+  0% { transform: scale(0.92); }
+  45% { transform: scale(1.14); }
+  75% { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+.animate-caissa-piece-pop {
+  animation: caissa-piece-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes caissa-piece-slide {
+  0% {
+    transform: translate3d(var(--slide-dx, 0%), var(--slide-dy, 0%), 0);
+  }
+  100% {
+    transform: translate3d(0%, 0%, 0);
+  }
+}
+
+.animate-caissa-piece-slide {
+  animation-name: caissa-piece-slide;
+  animation-duration: var(--slide-dur, 165ms);
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  will-change: transform;
+}
+
+@keyframes caissa-piece-capture-out {
+  0% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+
+.animate-caissa-piece-capture-out {
+  animation: caissa-piece-capture-out 120ms ease-out both;
+  will-change: opacity, transform;
+}
+
+@keyframes caissa-piece-restore-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-caissa-piece-restore-in {
+  animation: caissa-piece-restore-in 150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}
+
+@keyframes caissa-float-badge {
+  0% { transform: translate(-50%, 6px) scale(0.86); opacity: 0; }
+  18% { transform: translate(-50%, -6px) scale(1.04); opacity: 1; }
+  72% { transform: translate(-50%, -22px) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -34px) scale(0.96); opacity: 0; }
+}
+
+@keyframes chesscom-badge-pop {
+  0% { transform: scale(0.35) rotate(-14deg); opacity: 0; }
+  58% { transform: scale(1.16) rotate(4deg); opacity: 1; }
+  82% { transform: scale(0.96) rotate(-1deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.animate-chesscom-badge-pop {
+  animation: chesscom-badge-pop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes chesscom-reward-ring {
+  0% { transform: scale(0.68); opacity: 0.9; }
+  100% { transform: scale(1.24); opacity: 0; }
+}
+
+.animate-chesscom-reward-ring {
+  animation: chesscom-reward-ring 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-caissa-float-badge {
+  animation: caissa-float-badge 920ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes caissa-anticipation {
+  0%, 100% { box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.16), 0 0 0 1px rgba(139, 92, 246, 0.18); }
+  50% { box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.25), 0 0 18px rgba(52, 211, 153, 0.16); }
+}
+
+.animate-caissa-anticipation {
+  animation: caissa-anticipation 2.8s ease-in-out infinite;
+}
+
+@keyframes caissa-soft-cushion {
+  0% { box-shadow: inset 0 0 0 3px rgba(251, 191, 36, 0.72); background: rgba(251, 191, 36, 0.22); }
+  100% { box-shadow: inset 0 0 0 0px rgba(251, 191, 36, 0); background: transparent; }
+}
+
+.animate-caissa-soft-cushion {
+  animation: caissa-soft-cushion 520ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-caissa-shake,
+  .animate-caissa-pop,
+  .animate-caissa-ripple,
+  .animate-caissa-spark,
+  .animate-caissa-piece-pop,
+  .animate-caissa-piece-slide,
+  .animate-caissa-piece-capture-out,
+  .animate-caissa-piece-restore-in,
+  .animate-caissa-float-badge,
+  .animate-caissa-anticipation,
+  .animate-caissa-soft-cushion,
+  .animate-chesscom-badge-pop,
+  .animate-chesscom-reward-ring {
+    animation: none !important;
+  }
+}
+
+/* Custom calm scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
+}
+
+/* ============================================================================
+   Warm Editorial Light Mode System (scopes safely outside chess boards)
+   ============================================================================ */
+html.light body {
+  background-color: var(--surface-0) !important;
+  color: var(--ink-primary) !important;
+}
+
+html.light .pavlov-inline-emblem {
+  filter: saturate(1.2) brightness(0.72);
+}
+
+/* Shell, Sidebar, Inputs, & Dark Hex Surfaces */
+html.light .bg-\[\#0b0d11\],
+html.light .bg-\[\#0b0f17\],
+html.light .bg-\[\#0b0f19\],
+html.light .bg-slate-950,
+html.light .bg-slate-950\/90,
+html.light .bg-slate-950\/85,
+html.light .bg-slate-950\/80,
+html.light .bg-slate-950\/75,
+html.light .bg-slate-950\/70,
+html.light .bg-slate-950\/60,
+html.light .bg-slate-950\/50,
+html.light .bg-slate-950\/40,
+html.light .bg-zinc-950,
+html.light .bg-zinc-950\/90,
+html.light .bg-zinc-950\/80,
+html.light .bg-zinc-950\/70,
+html.light .bg-zinc-950\/60,
+html.light .bg-zinc-950\/50 {
+  background-color: var(--surface-0) !important;
+}
+
+html.light .bg-\[\#10131a\],
+html.light .bg-\[\#10131a\]\/95 {
+  background-color: #eeece5 !important;
+}
+
+html.light .bg-\[\#12151c\],
+html.light .bg-\[\#141822\],
+html.light .bg-\[\#0d1017\],
+html.light .bg-\[\#0e1118\],
+html.light .bg-\[\#0f1219\],
+html.light .bg-slate-900,
+html.light .bg-slate-900\/90,
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/70,
+html.light .bg-slate-900\/60,
+html.light .bg-zinc-900,
+html.light .bg-zinc-900\/90,
+html.light .bg-zinc-900\/80,
+html.light .bg-zinc-900\/70,
+html.light .bg-zinc-900\/60 {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-slate-800,
+html.light .bg-slate-800\/90,
+html.light .bg-slate-800\/80,
+html.light .bg-slate-800\/70,
+html.light .bg-zinc-800,
+html.light .bg-zinc-800\/90,
+html.light .bg-zinc-800\/80,
+html.light .bg-zinc-800\/70,
+html.light .bg-zinc-800\/60,
+html.light .bg-\[\#18151f\]\/95,
+html.light .bg-\[\#151924\]\/98 {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-\[\#151924\]\/98 {
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+}
+
+html.light .from-\[\#141925\] {
+  background-image: linear-gradient(135deg, #fffdf8 0%, #f5f2e9 100%) !important;
+}
+
+/* Subtle Translucent White Layers -> Subtle Dark Slate Layers */
+html.light .bg-white\/\[0\.03\],
+html.light .bg-white\/\[0\.04\],
+html.light .bg-white\/\[0\.05\],
+html.light .bg-white\/\[0\.06\],
+html.light .bg-white\/\[0\.07\] {
+  background-color: rgba(15, 23, 42, 0.045) !important;
+}
+
+html.light .bg-white\/\[0\.08\],
+html.light .bg-white\/\[0\.09\],
+html.light .bg-white\/10,
+html.light .bg-white\/12,
+html.light .bg-white\/15 {
+  background-color: rgba(15, 23, 42, 0.085) !important;
+}
+
+html.light .hover\:bg-\[\#171b24\]:hover,
+html.light .hover\:bg-\[\#161a24\]:hover,
+html.light .hover\:bg-white\/\[0\.03\]:hover,
+html.light .hover\:bg-white\/\[0\.035\]:hover,
+html.light .hover\:bg-white\/\[0\.04\]:hover,
+html.light .hover\:bg-white\/\[0\.05\]:hover,
+html.light .hover\:bg-white\/\[0\.06\]:hover,
+html.light .hover\:bg-white\/\[0\.07\]:hover,
+html.light .hover\:bg-white\/\[0\.08\]:hover,
+html.light .hover\:bg-white\/10:hover,
+html.light .hover\:bg-slate-700:hover,
+html.light .hover\:bg-zinc-800:hover,
+html.light .hover\:bg-zinc-700:hover {
+  background-color: rgba(15, 23, 42, 0.065) !important;
+}
+
+/* Borders, Dividers, & Rings */
+html.light .border-white\/\[0\.04\],
+html.light .border-white\/\[0\.05\],
+html.light .border-white\/\[0\.06\],
+html.light .border-white\/\[0\.07\],
+html.light .border-white\/\[0\.08\],
+html.light .border-white\/10,
+html.light .border-white\/15,
+html.light .border-slate-800,
+html.light .border-slate-800\/60,
+html.light .border-slate-700,
+html.light .border-zinc-800,
+html.light .border-zinc-800\/80,
+html.light .border-zinc-700 {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+html.light .hover\:border-white\/\[0\.15\]:hover,
+html.light .hover\:border-white\/15:hover {
+  border-color: rgba(15, 23, 42, 0.24) !important;
+}
+
+html.light .divide-white\/\[0\.05\] > :not([hidden]) ~ :not([hidden]),
+html.light .divide-white\/\[0\.06\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(15, 23, 42, 0.085) !important;
+}
+
+html.light .ring-white\/10,
+html.light .ring-white\/15 {
+  --tw-ring-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+/* Primary & Muted Ink */
+html.light .text-white,
+html.light .text-\[\#eef1f6\] {
+  color: #0f172a !important;
+}
+
+html.light .hover\:text-white:hover {
+  color: #0f172a !important;
+}
+
+html.light .text-slate-100,
+html.light .text-slate-200,
+html.light .text-zinc-100,
+html.light .text-zinc-200 {
+  color: #1e293b !important;
+}
+
+html.light .hover\:text-slate-100:hover,
+html.light .hover\:text-slate-200:hover,
+html.light .hover\:text-zinc-100:hover,
+html.light .hover\:text-zinc-200:hover {
+  color: #0f172a !important;
+}
+
+html.light .text-slate-300,
+html.light .text-zinc-300 {
+  color: #334155 !important;
+}
+
+html.light .text-slate-400,
+html.light .text-zinc-400 {
+  color: #526072 !important;
+}
+
+html.light .text-slate-500,
+html.light .text-zinc-500 {
+  color: #64748b !important;
+}
+
+/* Rich Saturated Accent Ink on Light Backgrounds */
+html.light .text-emerald-100,
+html.light .text-emerald-200,
+html.light .text-emerald-300,
+html.light .text-emerald-300\/90,
+html.light .text-emerald-300\/85,
+html.light .text-emerald-400 {
+  color: #047857 !important;
+}
+
+html.light .hover\:text-emerald-300:hover,
+html.light .hover\:text-emerald-200:hover {
+  color: #065f46 !important;
+}
+
+html.light .text-cyan-200,
+html.light .text-cyan-300,
+html.light .text-cyan-400 {
+  color: #0e7490 !important;
+}
+
+html.light .text-sky-100,
+html.light .text-sky-200,
+html.light .text-sky-300,
+html.light .hover\:text-sky-100:hover,
+html.light .hover\:text-sky-200:hover {
+  color: #0369a1 !important;
+}
+
+html.light .text-rose-200,
+html.light .text-rose-300,
+html.light .text-rose-300\/75,
+html.light .text-rose-400 {
+  color: #be123c !important;
+}
+
+html.light .text-amber-100,
+html.light .text-amber-200,
+html.light .text-amber-300,
+html.light .text-amber-300\/80,
+html.light .text-amber-400,
+html.light .hover\:text-amber-300:hover {
+  color: #b45309 !important;
+}
+
+html.light .text-violet-50,
+html.light .text-violet-100,
+html.light .text-violet-200,
+html.light .text-violet-200\/80,
+html.light .text-violet-300,
+html.light .text-violet-300\/80 {
+  color: #6d28d9 !important;
+}
+
+html.light .text-indigo-200,
+html.light .text-indigo-300 {
+  color: #4338ca !important;
+}
+
+html.light .text-teal-200,
+html.light .text-teal-300 {
+  color: #0f766e !important;
+}
+
+/* Keep solid high-contrast buttons & board badges readable */
+html.light .bg-emerald-500,
+html.light .bg-amber-400,
+html.light .bg-amber-500 {
+  color: #052e16 !important;
+}
+
+html.light .chess-board-surface .text-white,
+html.light .bg-emerald-600\/95.text-white,
+html.light .bg-rose-600\/95.text-white,
+html.light .bg-emerald-600.text-white,
+html.light .bg-indigo-600.text-white,
+html.light .bg-violet-600.text-white {
+  color: #ffffff !important;
+}
+
+html.light .eval-bar-surface .text-slate-100 {
+  color: #f1f5f9 !important;
+}
+
+html.light .bg-\[\#252a36\].text-slate-200 {
+  color: #e2e8f0 !important;
+}
+
+/* Crisp light-mode scrollbars */
+html.light ::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.2);
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.35);
+}

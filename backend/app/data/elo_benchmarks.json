@@ -1,0 +1,2208 @@
+{
+  "version": "2.0",
+  "speed": "rapid",
+  "global_eval": {
+    "cv_r2": 0.7222,
+    "cv_mae": 127.37,
+    "n_rows": 53791,
+    "model_type": "lightgbm_treeshap"
+  },
+  "longitudinal_eval": {
+    "cv_r2": 0.1617,
+    "cv_mae": 69.37,
+    "n_rows": 29627,
+    "model_type": "lightgbm_treeshap"
+  },
+  "leading_eval": {
+    "cv_r2": 0.1965,
+    "cv_mae": 66.8,
+    "n_rows": 29627,
+    "model_type": "lightgbm_treeshap"
+  },
+  "longitudinal_counts": {
+    "total_longitudinal": 29627,
+    "climbers_150": 3289,
+    "plateau_50": 14738,
+    "decliners_150": 306
+  },
+  "global_elo_per_sd": {
+    "opening_acc": 149.38,
+    "win_pct_at_ply20": 0.0,
+    "opening_blunder_rate": 34.73,
+    "middlegame_acc": 29.11,
+    "major_blunder_rate": 30.57,
+    "quiet_miss_gap": 3.81,
+    "repertoire_entropy": 0.0,
+    "endgame_acc": 0.0,
+    "endgame_blunder_rate": 4.25,
+    "winning_conversion_pct": 13.49,
+    "resilience_save_pct": 0.0,
+    "premature_resign_rate": 7.93,
+    "impulsive_blunder_rate": 0.0,
+    "time_trouble_collapse": 0.0,
+    "tempo_contagion_rho": 0.0,
+    "strategic_drift_per_game": 0.0,
+    "beginner_magnet_rate": 19.55,
+    "mean_tension": 24.25,
+    "fragility_blunder_lift": 0.47
+  },
+  "global_longitudinal_elo_per_sd": {
+    "opening_acc": 25.69,
+    "win_pct_at_ply20": 0.0,
+    "opening_blunder_rate": 0.0,
+    "middlegame_acc": 5.36,
+    "major_blunder_rate": 4.08,
+    "quiet_miss_gap": 2.63,
+    "repertoire_entropy": 0.0,
+    "endgame_acc": 0.0,
+    "endgame_blunder_rate": 1.95,
+    "winning_conversion_pct": 3.94,
+    "resilience_save_pct": 0.0,
+    "premature_resign_rate": 3.84,
+    "impulsive_blunder_rate": 0.0,
+    "time_trouble_collapse": 0.0,
+    "tempo_contagion_rho": 0.0,
+    "strategic_drift_per_game": 0.0,
+    "beginner_magnet_rate": 5.73,
+    "mean_tension": 6.46,
+    "fragility_blunder_lift": 0.67
+  },
+  "leading_indicator_elo_per_sd": {
+    "opening_acc": 7.55,
+    "win_pct_at_ply20": 8.93,
+    "opening_blunder_rate": 0.0,
+    "middlegame_acc": 6.16,
+    "major_blunder_rate": 0.0,
+    "quiet_miss_gap": 0.0,
+    "repertoire_entropy": 0.0,
+    "endgame_acc": 2.38,
+    "endgame_blunder_rate": 0.0,
+    "winning_conversion_pct": 5.24,
+    "resilience_save_pct": 1.87,
+    "premature_resign_rate": 1.57,
+    "impulsive_blunder_rate": 0.0,
+    "time_trouble_collapse": 0.0,
+    "tempo_contagion_rho": 0.0,
+    "strategic_drift_per_game": 1.25,
+    "beginner_magnet_rate": 0.0,
+    "mean_tension": 0.77,
+    "fragility_blunder_lift": 0.65
+  },
+  "climber_vs_plateau": [
+    {
+      "metric": "opening_acc",
+      "label": "Opening Accuracy",
+      "tier": "A",
+      "direction": "higher_is_better",
+      "climber_median_delta": 0.999,
+      "plateau_median_delta": -0.487,
+      "cohens_d": 0.72,
+      "p_value": 3.33e-234
+    },
+    {
+      "metric": "opening_blunder_rate",
+      "label": "Opening Blunder Rate",
+      "tier": "A",
+      "direction": "lower_is_better",
+      "climber_median_delta": -1.0,
+      "plateau_median_delta": 0.655,
+      "cohens_d": -0.574,
+      "p_value": 2.11e-165
+    },
+    {
+      "metric": "major_blunder_rate",
+      "label": "Major Blunder Rate (\u0394Win \u2265 15%)",
+      "tier": "A",
+      "direction": "lower_is_better",
+      "climber_median_delta": 0.307,
+      "plateau_median_delta": 1.233,
+      "cohens_d": -0.478,
+      "p_value": 1.07e-112
+    },
+    {
+      "metric": "beginner_magnet_rate",
+      "label": "Beginner Magnet Rate (Maia-3)",
+      "tier": "B",
+      "direction": "lower_is_better",
+      "climber_median_delta": -0.705,
+      "plateau_median_delta": -0.016,
+      "cohens_d": -0.346,
+      "p_value": 3.82e-70
+    },
+    {
+      "metric": "strategic_drift_per_game",
+      "label": "Strategic Drift Windows / Game",
+      "tier": "A",
+      "direction": "lower_is_better",
+      "climber_median_delta": -0.022,
+      "plateau_median_delta": -0.064,
+      "cohens_d": 0.3,
+      "p_value": 4.97e-56
+    },
+    {
+      "metric": "middlegame_acc",
+      "label": "Middlegame Accuracy",
+      "tier": "A",
+      "direction": "higher_is_better",
+      "climber_median_delta": 0.11,
+      "plateau_median_delta": -0.697,
+      "cohens_d": 0.29,
+      "p_value": 1.75e-43
+    },
+    {
+      "metric": "impulsive_blunder_rate",
+      "label": "Impulsive Blunder Rate (\u22645s, >20% Clock)",
+      "tier": "A",
+      "direction": "lower_is_better",
+      "climber_median_delta": 0.088,
+      "plateau_median_delta": 0.387,
+      "cohens_d": -0.25,
+      "p_value": 1.06e-31
+    },
+    {
+      "metric": "tempo_contagion_rho",
+      "label": "Tempo Contagion (\u03c1)",
+      "tier": "A",
+      "direction": "lower_is_better",
+      "climber_median_delta": 0.02,
+      "plateau_median_delta": 0.002,
+      "cohens_d": 0.241,
+      "p_value": 2.49e-31
+    },
+    {
+      "metric": "quiet_miss_gap",
+      "label": "Quiet vs. Forcing Blunder Gap",
+      "tier": "A",
+      "direction": "lower_is_better",
+      "climber_median_delta": -0.785,
+      "plateau_median_delta": 0.383,
+      "cohens_d": -0.228,
+      "p_value": 2.86e-32
+    },
+    {
+      "metric": "mean_tension",
+      "label": "Sustained Strategic Tension (Cerioli)",
+      "tier": "B",
+      "direction": "higher_is_better",
+      "climber_median_delta": 0.109,
+      "plateau_median_delta": -0.005,
+      "cohens_d": 0.15,
+      "p_value": 4.79e-13
+    },
+    {
+      "metric": "win_pct_at_ply20",
+      "label": "Opening Survival (Win% at Move 10)",
+      "tier": "A",
+      "direction": "higher_is_better",
+      "climber_median_delta": -0.705,
+      "plateau_median_delta": 0.085,
+      "cohens_d": -0.135,
+      "p_value": 9.95e-12
+    },
+    {
+      "metric": "time_trouble_collapse",
+      "label": "Time-Trouble Blunder Delta",
+      "tier": "A",
+      "direction": "lower_is_better",
+      "climber_median_delta": 0.197,
+      "plateau_median_delta": -1.356,
+      "cohens_d": 0.108,
+      "p_value": 1.34e-07
+    },
+    {
+      "metric": "winning_conversion_pct",
+      "label": "Winning Conversion (\u226580% Win \u2192 Win)",
+      "tier": "A",
+      "direction": "higher_is_better",
+      "climber_median_delta": -1.786,
+      "plateau_median_delta": -4.771,
+      "cohens_d": 0.107,
+      "p_value": 4.32e-09
+    },
+    {
+      "metric": "resilience_save_pct",
+      "label": "Defensive Resilience (\u226420% Win \u2192 Save)",
+      "tier": "A",
+      "direction": "higher_is_better",
+      "climber_median_delta": 0.0,
+      "plateau_median_delta": 1.429,
+      "cohens_d": -0.094,
+      "p_value": 0.000194
+    },
+    {
+      "metric": "premature_resign_rate",
+      "label": "Premature Resignation Rate",
+      "tier": "A",
+      "direction": "lower_is_better",
+      "climber_median_delta": 0.0,
+      "plateau_median_delta": 0.0,
+      "cohens_d": -0.092,
+      "p_value": 0.0325
+    },
+    {
+      "metric": "repertoire_entropy",
+      "label": "Opening Repertoire Breadth (Entropy)",
+      "tier": "A",
+      "direction": "lower_is_better",
+      "climber_median_delta": 0.022,
+      "plateau_median_delta": -0.024,
+      "cohens_d": 0.072,
+      "p_value": 0.000485
+    },
+    {
+      "metric": "endgame_acc",
+      "label": "Endgame Accuracy",
+      "tier": "A",
+      "direction": "higher_is_better",
+      "climber_median_delta": -0.071,
+      "plateau_median_delta": 0.061,
+      "cohens_d": -0.022,
+      "p_value": 0.183
+    },
+    {
+      "metric": "endgame_blunder_rate",
+      "label": "Endgame Blunder Rate",
+      "tier": "A",
+      "direction": "lower_is_better",
+      "climber_median_delta": 0.742,
+      "plateau_median_delta": 0.631,
+      "cohens_d": 0.002,
+      "p_value": 0.597
+    },
+    {
+      "metric": "fragility_blunder_lift",
+      "label": "Graph Fragility Blunder Sensitivity",
+      "tier": "B",
+      "direction": "lower_is_better",
+      "climber_median_delta": -0.002,
+      "plateau_median_delta": -0.002,
+      "cohens_d": 0.0,
+      "p_value": 0.894
+    }
+  ],
+  "ghost_rating_validation": {
+    "cross_sectional_n": 53791,
+    "ghost_vs_actual_mae": 125.1,
+    "ghost_vs_actual_r": 0.8822,
+    "longitudinal_n": 29627,
+    "delta_ghost_vs_delta_elo_r": 0.4585,
+    "delta_ghost_vs_delta_elo_p": 0.0,
+    "crystal_ball_beta_ghost_per_100": 2.3,
+    "crystal_ball_beta_actual_per_100": -16.61,
+    "crystal_ball_partial_r": 0.0347,
+    "crystal_ball_partial_p": 2.23e-09,
+    "crystal_ball_top_q_mean_delo": 42.8,
+    "crystal_ball_bot_q_mean_delo": 34.5,
+    "crystal_ball_quartile_spread_elo": 8.3
+  },
+  "bands": {
+    "1000-1200": {
+      "n_players": 6550,
+      "metrics": {
+        "opening_acc": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 82.9911,
+          "p50": 85.0715,
+          "p75": 86.9943,
+          "iqr": 4.0032,
+          "next_band_p50": 86.7961,
+          "elo_per_sd": 85.64,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 42.24
+        },
+        "win_pct_at_ply20": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Survival (Win% at Move 10)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 47.2117,
+          "p50": 52.4411,
+          "p75": 57.2676,
+          "iqr": 10.0559,
+          "next_band_p50": 51.9545,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "opening_blunder_rate": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Blunder Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 7.761,
+          "p50": 10.1562,
+          "p75": 12.9193,
+          "iqr": 5.1583,
+          "next_band_p50": 7.9545,
+          "elo_per_sd": 25.43,
+          "mapped_motifs": [
+            "opening_deviation",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "middlegame_acc": {
+          "pillar": "Tactical Discipline",
+          "label": "Middlegame Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 81.7272,
+          "p50": 83.5788,
+          "p75": 85.3443,
+          "iqr": 3.6171,
+          "next_band_p50": 84.1946,
+          "elo_per_sd": 24.65,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 7.59
+        },
+        "major_blunder_rate": {
+          "pillar": "Tactical Discipline",
+          "label": "Major Blunder Rate (\u0394Win \u2265 15%)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 7.8836,
+          "p50": 9.1638,
+          "p75": 10.6282,
+          "iqr": 2.7446,
+          "next_band_p50": 8.1777,
+          "elo_per_sd": 24.02,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "missed_fork",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 7.06
+        },
+        "quiet_miss_gap": {
+          "pillar": "Tactical Discipline",
+          "label": "Quiet vs. Forcing Blunder Gap",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 3.855,
+          "p50": 6.5955,
+          "p75": 9.3299,
+          "iqr": 5.4749,
+          "next_band_p50": 5.9139,
+          "elo_per_sd": 3.35,
+          "mapped_motifs": [
+            "missed_quiet_move"
+          ],
+          "longitudinal_elo_per_sd": 2.99
+        },
+        "repertoire_entropy": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Repertoire Breadth (Entropy)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 3.0546,
+          "p50": 3.4566,
+          "p75": 3.839,
+          "iqr": 0.7845,
+          "next_band_p50": 3.5067,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "endgame_acc": {
+          "pillar": "Endgame Technique",
+          "label": "Endgame Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 89.2598,
+          "p50": 91.9177,
+          "p75": 94.0878,
+          "iqr": 4.828,
+          "next_band_p50": 91.6604,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "endgame_precision"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "endgame_blunder_rate": {
+          "pillar": "Endgame Technique",
+          "label": "Endgame Blunder Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 2.383,
+          "p50": 4.3736,
+          "p75": 7.0745,
+          "iqr": 4.6915,
+          "next_band_p50": 4.4443,
+          "elo_per_sd": 4.47,
+          "mapped_motifs": [
+            "endgame_precision"
+          ],
+          "longitudinal_elo_per_sd": 2.32
+        },
+        "winning_conversion_pct": {
+          "pillar": "Conversion & Grit",
+          "label": "Winning Conversion (\u226580% Win \u2192 Win)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 46.1538,
+          "p50": 63.6364,
+          "p75": 78.5714,
+          "iqr": 32.4176,
+          "next_band_p50": 66.6667,
+          "elo_per_sd": 13.43,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 4.01
+        },
+        "resilience_save_pct": {
+          "pillar": "Conversion & Grit",
+          "label": "Defensive Resilience (\u226420% Win \u2192 Save)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 11.1111,
+          "p50": 21.0526,
+          "p75": 33.3333,
+          "iqr": 22.2222,
+          "next_band_p50": 20.0,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "defensive_save",
+            "resignation_rescue"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "premature_resign_rate": {
+          "pillar": "Conversion & Grit",
+          "label": "Premature Resignation Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "iqr": 0.0001,
+          "next_band_p50": 0.0,
+          "elo_per_sd": 8.27,
+          "mapped_motifs": [
+            "resignation_rescue"
+          ],
+          "longitudinal_elo_per_sd": 4.3
+        },
+        "impulsive_blunder_rate": {
+          "pillar": "Clock & Tilt",
+          "label": "Impulsive Blunder Rate (\u22645s, >20% Clock)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 2.3062,
+          "p50": 3.6964,
+          "p75": 5.4437,
+          "iqr": 3.1375,
+          "next_band_p50": 3.583,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "time_trouble_collapse": {
+          "pillar": "Clock & Tilt",
+          "label": "Time-Trouble Blunder Delta",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": -11.5151,
+          "p50": -5.112,
+          "p75": 1.5455,
+          "iqr": 13.0607,
+          "next_band_p50": -3.5457,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc",
+            "low_voc_clock_burn"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "tempo_contagion_rho": {
+          "pillar": "Clock & Tilt",
+          "label": "Tempo Contagion (\u03c1)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.1348,
+          "p50": 0.1842,
+          "p75": 0.2342,
+          "iqr": 0.0994,
+          "next_band_p50": 0.195,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "strategic_drift_per_game": {
+          "pillar": "Geometry & Strategy",
+          "label": "Strategic Drift Windows / Game",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.0588,
+          "p50": 0.1071,
+          "p75": 0.1765,
+          "iqr": 0.1176,
+          "next_band_p50": 0.1333,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "missed_quiet_move",
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "beginner_magnet_rate": {
+          "pillar": "Tactical Discipline",
+          "label": "Beginner Magnet Rate (Maia-3)",
+          "direction": "lower_is_better",
+          "tier": "B",
+          "p25": 2.9231,
+          "p50": 4.6475,
+          "p75": 6.5168,
+          "iqr": 3.5937,
+          "next_band_p50": 4.1667,
+          "elo_per_sd": 15.01,
+          "mapped_motifs": [
+            "beginner_magnet"
+          ],
+          "longitudinal_elo_per_sd": 7.66
+        },
+        "mean_tension": {
+          "pillar": "Geometry & Strategy",
+          "label": "Sustained Strategic Tension (Cerioli)",
+          "direction": "higher_is_better",
+          "tier": "B",
+          "p25": 6.5773,
+          "p50": 7.25,
+          "p75": 7.9916,
+          "iqr": 1.4143,
+          "next_band_p50": 7.3207,
+          "elo_per_sd": 21.82,
+          "mapped_motifs": [
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 8.24
+        },
+        "fragility_blunder_lift": {
+          "pillar": "Geometry & Strategy",
+          "label": "Graph Fragility Blunder Sensitivity",
+          "direction": "lower_is_better",
+          "tier": "B",
+          "p25": -0.0225,
+          "p50": 0.0087,
+          "p75": 0.0468,
+          "iqr": 0.0693,
+          "next_band_p50": 0.0104,
+          "elo_per_sd": 1.04,
+          "mapped_motifs": [
+            "tactical_threat",
+            "defensive_save"
+          ],
+          "longitudinal_elo_per_sd": 0.75
+        }
+      }
+    },
+    "1200-1400": {
+      "n_players": 8666,
+      "metrics": {
+        "opening_acc": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 84.8774,
+          "p50": 86.7961,
+          "p75": 88.4879,
+          "iqr": 3.6105,
+          "next_band_p50": 88.2754,
+          "elo_per_sd": 98.53,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 32.12
+        },
+        "win_pct_at_ply20": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Survival (Win% at Move 10)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 47.4296,
+          "p50": 51.9545,
+          "p75": 56.2979,
+          "iqr": 8.8683,
+          "next_band_p50": 51.7399,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "opening_blunder_rate": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Blunder Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 5.8333,
+          "p50": 7.9545,
+          "p75": 10.3448,
+          "iqr": 4.5115,
+          "next_band_p50": 6.25,
+          "elo_per_sd": 30.47,
+          "mapped_motifs": [
+            "opening_deviation",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "middlegame_acc": {
+          "pillar": "Tactical Discipline",
+          "label": "Middlegame Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 82.4915,
+          "p50": 84.1946,
+          "p75": 85.7758,
+          "iqr": 3.2843,
+          "next_band_p50": 84.7603,
+          "elo_per_sd": 26.56,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 6.02
+        },
+        "major_blunder_rate": {
+          "pillar": "Tactical Discipline",
+          "label": "Major Blunder Rate (\u0394Win \u2265 15%)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 6.8857,
+          "p50": 8.1777,
+          "p75": 9.4531,
+          "iqr": 2.5673,
+          "next_band_p50": 7.3085,
+          "elo_per_sd": 26.92,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "missed_fork",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 4.99
+        },
+        "quiet_miss_gap": {
+          "pillar": "Tactical Discipline",
+          "label": "Quiet vs. Forcing Blunder Gap",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 3.3665,
+          "p50": 5.9139,
+          "p75": 8.4332,
+          "iqr": 5.0667,
+          "next_band_p50": 5.1332,
+          "elo_per_sd": 3.45,
+          "mapped_motifs": [
+            "missed_quiet_move"
+          ],
+          "longitudinal_elo_per_sd": 2.73
+        },
+        "repertoire_entropy": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Repertoire Breadth (Entropy)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 3.0929,
+          "p50": 3.5067,
+          "p75": 3.9022,
+          "iqr": 0.8093,
+          "next_band_p50": 3.5133,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "endgame_acc": {
+          "pillar": "Endgame Technique",
+          "label": "Endgame Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 89.1248,
+          "p50": 91.6604,
+          "p75": 93.7427,
+          "iqr": 4.6179,
+          "next_band_p50": 91.4197,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "endgame_precision"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "endgame_blunder_rate": {
+          "pillar": "Endgame Technique",
+          "label": "Endgame Blunder Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 2.5002,
+          "p50": 4.4443,
+          "p75": 6.9552,
+          "iqr": 4.455,
+          "next_band_p50": 4.4697,
+          "elo_per_sd": 4.32,
+          "mapped_motifs": [
+            "endgame_precision"
+          ],
+          "longitudinal_elo_per_sd": 2.23
+        },
+        "winning_conversion_pct": {
+          "pillar": "Conversion & Grit",
+          "label": "Winning Conversion (\u226580% Win \u2192 Win)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 50.0,
+          "p50": 66.6667,
+          "p75": 80.0,
+          "iqr": 30.0,
+          "next_band_p50": 68.1818,
+          "elo_per_sd": 14.22,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 3.99
+        },
+        "resilience_save_pct": {
+          "pillar": "Conversion & Grit",
+          "label": "Defensive Resilience (\u226420% Win \u2192 Save)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 10.0,
+          "p50": 20.0,
+          "p75": 33.3333,
+          "iqr": 23.3333,
+          "next_band_p50": 17.6471,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "defensive_save",
+            "resignation_rescue"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "premature_resign_rate": {
+          "pillar": "Conversion & Grit",
+          "label": "Premature Resignation Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "iqr": 0.0001,
+          "next_band_p50": 0.0,
+          "elo_per_sd": 8.24,
+          "mapped_motifs": [
+            "resignation_rescue"
+          ],
+          "longitudinal_elo_per_sd": 4.03
+        },
+        "impulsive_blunder_rate": {
+          "pillar": "Clock & Tilt",
+          "label": "Impulsive Blunder Rate (\u22645s, >20% Clock)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 2.1464,
+          "p50": 3.583,
+          "p75": 5.2981,
+          "iqr": 3.1517,
+          "next_band_p50": 3.2581,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "time_trouble_collapse": {
+          "pillar": "Clock & Tilt",
+          "label": "Time-Trouble Blunder Delta",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": -9.4484,
+          "p50": -3.5457,
+          "p75": 3.4188,
+          "iqr": 12.8672,
+          "next_band_p50": -2.2903,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc",
+            "low_voc_clock_burn"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "tempo_contagion_rho": {
+          "pillar": "Clock & Tilt",
+          "label": "Tempo Contagion (\u03c1)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.1482,
+          "p50": 0.195,
+          "p75": 0.2442,
+          "iqr": 0.096,
+          "next_band_p50": 0.2057,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "strategic_drift_per_game": {
+          "pillar": "Geometry & Strategy",
+          "label": "Strategic Drift Windows / Game",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.0714,
+          "p50": 0.1333,
+          "p75": 0.2028,
+          "iqr": 0.1313,
+          "next_band_p50": 0.1579,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "missed_quiet_move",
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "beginner_magnet_rate": {
+          "pillar": "Tactical Discipline",
+          "label": "Beginner Magnet Rate (Maia-3)",
+          "direction": "lower_is_better",
+          "tier": "B",
+          "p25": 2.7309,
+          "p50": 4.1667,
+          "p75": 5.7387,
+          "iqr": 3.0078,
+          "next_band_p50": 3.5119,
+          "elo_per_sd": 17.48,
+          "mapped_motifs": [
+            "beginner_magnet"
+          ],
+          "longitudinal_elo_per_sd": 6.6
+        },
+        "mean_tension": {
+          "pillar": "Geometry & Strategy",
+          "label": "Sustained Strategic Tension (Cerioli)",
+          "direction": "higher_is_better",
+          "tier": "B",
+          "p25": 6.7248,
+          "p50": 7.3207,
+          "p75": 7.9344,
+          "iqr": 1.2097,
+          "next_band_p50": 7.4067,
+          "elo_per_sd": 25.03,
+          "mapped_motifs": [
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 7.28
+        },
+        "fragility_blunder_lift": {
+          "pillar": "Geometry & Strategy",
+          "label": "Graph Fragility Blunder Sensitivity",
+          "direction": "lower_is_better",
+          "tier": "B",
+          "p25": -0.0186,
+          "p50": 0.0104,
+          "p75": 0.0441,
+          "iqr": 0.0627,
+          "next_band_p50": 0.0114,
+          "elo_per_sd": 0.73,
+          "mapped_motifs": [
+            "tactical_threat",
+            "defensive_save"
+          ],
+          "longitudinal_elo_per_sd": 0.62
+        }
+      }
+    },
+    "1400-1600": {
+      "n_players": 10563,
+      "metrics": {
+        "opening_acc": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 86.5148,
+          "p50": 88.2754,
+          "p75": 89.7815,
+          "iqr": 3.2667,
+          "next_band_p50": 89.6323,
+          "elo_per_sd": 108.69,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 25.89
+        },
+        "win_pct_at_ply20": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Survival (Win% at Move 10)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 47.8104,
+          "p50": 51.7399,
+          "p75": 55.3581,
+          "iqr": 7.5477,
+          "next_band_p50": 51.4994,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "opening_blunder_rate": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Blunder Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 4.375,
+          "p50": 6.25,
+          "p75": 8.1921,
+          "iqr": 3.8171,
+          "next_band_p50": 4.5455,
+          "elo_per_sd": 29.6,
+          "mapped_motifs": [
+            "opening_deviation",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "middlegame_acc": {
+          "pillar": "Tactical Discipline",
+          "label": "Middlegame Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 83.1815,
+          "p50": 84.7603,
+          "p75": 86.29,
+          "iqr": 3.1086,
+          "next_band_p50": 85.422,
+          "elo_per_sd": 27.56,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 5.47
+        },
+        "major_blunder_rate": {
+          "pillar": "Tactical Discipline",
+          "label": "Major Blunder Rate (\u0394Win \u2265 15%)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 6.136,
+          "p50": 7.3085,
+          "p75": 8.5292,
+          "iqr": 2.3932,
+          "next_band_p50": 6.4914,
+          "elo_per_sd": 26.97,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "missed_fork",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 4.05
+        },
+        "quiet_miss_gap": {
+          "pillar": "Tactical Discipline",
+          "label": "Quiet vs. Forcing Blunder Gap",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 2.7492,
+          "p50": 5.1332,
+          "p75": 7.6026,
+          "iqr": 4.8534,
+          "next_band_p50": 4.5594,
+          "elo_per_sd": 3.78,
+          "mapped_motifs": [
+            "missed_quiet_move"
+          ],
+          "longitudinal_elo_per_sd": 2.61
+        },
+        "repertoire_entropy": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Repertoire Breadth (Entropy)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 3.1058,
+          "p50": 3.5133,
+          "p75": 3.9303,
+          "iqr": 0.8245,
+          "next_band_p50": 3.5739,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "endgame_acc": {
+          "pillar": "Endgame Technique",
+          "label": "Endgame Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 89.113,
+          "p50": 91.4197,
+          "p75": 93.4098,
+          "iqr": 4.2968,
+          "next_band_p50": 91.5004,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "endgame_precision"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "endgame_blunder_rate": {
+          "pillar": "Endgame Technique",
+          "label": "Endgame Blunder Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 2.6069,
+          "p50": 4.4697,
+          "p75": 6.8434,
+          "iqr": 4.2365,
+          "next_band_p50": 4.348,
+          "elo_per_sd": 4.36,
+          "mapped_motifs": [
+            "endgame_precision"
+          ],
+          "longitudinal_elo_per_sd": 2.2
+        },
+        "winning_conversion_pct": {
+          "pillar": "Conversion & Grit",
+          "label": "Winning Conversion (\u226580% Win \u2192 Win)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 50.0,
+          "p50": 68.1818,
+          "p75": 81.8182,
+          "iqr": 31.8182,
+          "next_band_p50": 70.7317,
+          "elo_per_sd": 13.98,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 3.98
+        },
+        "resilience_save_pct": {
+          "pillar": "Conversion & Grit",
+          "label": "Defensive Resilience (\u226420% Win \u2192 Save)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 8.3333,
+          "p50": 17.6471,
+          "p75": 30.0,
+          "iqr": 21.6667,
+          "next_band_p50": 16.6667,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "defensive_save",
+            "resignation_rescue"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "premature_resign_rate": {
+          "pillar": "Conversion & Grit",
+          "label": "Premature Resignation Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "iqr": 0.0001,
+          "next_band_p50": 0.0,
+          "elo_per_sd": 8.51,
+          "mapped_motifs": [
+            "resignation_rescue"
+          ],
+          "longitudinal_elo_per_sd": 4.03
+        },
+        "impulsive_blunder_rate": {
+          "pillar": "Clock & Tilt",
+          "label": "Impulsive Blunder Rate (\u22645s, >20% Clock)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 1.9701,
+          "p50": 3.2581,
+          "p75": 4.8633,
+          "iqr": 2.8931,
+          "next_band_p50": 2.9272,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "time_trouble_collapse": {
+          "pillar": "Clock & Tilt",
+          "label": "Time-Trouble Blunder Delta",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": -7.758,
+          "p50": -2.2903,
+          "p75": 4.1667,
+          "iqr": 11.9246,
+          "next_band_p50": -0.7353,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc",
+            "low_voc_clock_burn"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "tempo_contagion_rho": {
+          "pillar": "Clock & Tilt",
+          "label": "Tempo Contagion (\u03c1)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.1608,
+          "p50": 0.2057,
+          "p75": 0.2536,
+          "iqr": 0.0928,
+          "next_band_p50": 0.2211,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "strategic_drift_per_game": {
+          "pillar": "Geometry & Strategy",
+          "label": "Strategic Drift Windows / Game",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.0909,
+          "p50": 0.1579,
+          "p75": 0.2439,
+          "iqr": 0.153,
+          "next_band_p50": 0.1842,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "missed_quiet_move",
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "beginner_magnet_rate": {
+          "pillar": "Tactical Discipline",
+          "label": "Beginner Magnet Rate (Maia-3)",
+          "direction": "lower_is_better",
+          "tier": "B",
+          "p25": 2.3256,
+          "p50": 3.5119,
+          "p75": 4.8675,
+          "iqr": 2.5419,
+          "next_band_p50": 2.8491,
+          "elo_per_sd": 19.23,
+          "mapped_motifs": [
+            "beginner_magnet"
+          ],
+          "longitudinal_elo_per_sd": 5.82
+        },
+        "mean_tension": {
+          "pillar": "Geometry & Strategy",
+          "label": "Sustained Strategic Tension (Cerioli)",
+          "direction": "higher_is_better",
+          "tier": "B",
+          "p25": 6.8791,
+          "p50": 7.4067,
+          "p75": 7.9585,
+          "iqr": 1.0794,
+          "next_band_p50": 7.5246,
+          "elo_per_sd": 25.61,
+          "mapped_motifs": [
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 6.61
+        },
+        "fragility_blunder_lift": {
+          "pillar": "Geometry & Strategy",
+          "label": "Graph Fragility Blunder Sensitivity",
+          "direction": "lower_is_better",
+          "tier": "B",
+          "p25": -0.0172,
+          "p50": 0.0114,
+          "p75": 0.0449,
+          "iqr": 0.0621,
+          "next_band_p50": 0.0144,
+          "elo_per_sd": 0.55,
+          "mapped_motifs": [
+            "tactical_threat",
+            "defensive_save"
+          ],
+          "longitudinal_elo_per_sd": 0.69
+        }
+      }
+    },
+    "1600-1800": {
+      "n_players": 11254,
+      "metrics": {
+        "opening_acc": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 88.0546,
+          "p50": 89.6323,
+          "p75": 91.0452,
+          "iqr": 2.9906,
+          "next_band_p50": 91.0334,
+          "elo_per_sd": 113.29,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 21.37
+        },
+        "win_pct_at_ply20": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Survival (Win% at Move 10)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 48.1334,
+          "p50": 51.4994,
+          "p75": 54.5992,
+          "iqr": 6.4658,
+          "next_band_p50": 51.3059,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "opening_blunder_rate": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Blunder Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 3.125,
+          "p50": 4.5455,
+          "p75": 6.25,
+          "iqr": 3.125,
+          "next_band_p50": 3.2407,
+          "elo_per_sd": 24.12,
+          "mapped_motifs": [
+            "opening_deviation",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 0.07
+        },
+        "middlegame_acc": {
+          "pillar": "Tactical Discipline",
+          "label": "Middlegame Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 83.9639,
+          "p50": 85.422,
+          "p75": 86.8155,
+          "iqr": 2.8516,
+          "next_band_p50": 86.3083,
+          "elo_per_sd": 27.67,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 4.93
+        },
+        "major_blunder_rate": {
+          "pillar": "Tactical Discipline",
+          "label": "Major Blunder Rate (\u0394Win \u2265 15%)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 5.465,
+          "p50": 6.4914,
+          "p75": 7.5795,
+          "iqr": 2.1145,
+          "next_band_p50": 5.6282,
+          "elo_per_sd": 25.14,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "missed_fork",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 3.45
+        },
+        "quiet_miss_gap": {
+          "pillar": "Tactical Discipline",
+          "label": "Quiet vs. Forcing Blunder Gap",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 2.3312,
+          "p50": 4.5594,
+          "p75": 6.7452,
+          "iqr": 4.414,
+          "next_band_p50": 3.7365,
+          "elo_per_sd": 3.99,
+          "mapped_motifs": [
+            "missed_quiet_move"
+          ],
+          "longitudinal_elo_per_sd": 2.62
+        },
+        "repertoire_entropy": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Repertoire Breadth (Entropy)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 3.1556,
+          "p50": 3.5739,
+          "p75": 3.9791,
+          "iqr": 0.8235,
+          "next_band_p50": 3.687,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "endgame_acc": {
+          "pillar": "Endgame Technique",
+          "label": "Endgame Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 89.3516,
+          "p50": 91.5004,
+          "p75": 93.3444,
+          "iqr": 3.9928,
+          "next_band_p50": 91.7306,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "endgame_precision"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "endgame_blunder_rate": {
+          "pillar": "Endgame Technique",
+          "label": "Endgame Blunder Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 2.6651,
+          "p50": 4.348,
+          "p75": 6.5181,
+          "iqr": 3.853,
+          "next_band_p50": 4.0953,
+          "elo_per_sd": 4.21,
+          "mapped_motifs": [
+            "endgame_precision"
+          ],
+          "longitudinal_elo_per_sd": 1.82
+        },
+        "winning_conversion_pct": {
+          "pillar": "Conversion & Grit",
+          "label": "Winning Conversion (\u226580% Win \u2192 Win)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 55.5556,
+          "p50": 70.7317,
+          "p75": 83.3333,
+          "iqr": 27.7778,
+          "next_band_p50": 75.0,
+          "elo_per_sd": 13.14,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 4.0
+        },
+        "resilience_save_pct": {
+          "pillar": "Conversion & Grit",
+          "label": "Defensive Resilience (\u226420% Win \u2192 Save)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 8.0,
+          "p50": 16.6667,
+          "p75": 28.5714,
+          "iqr": 20.5714,
+          "next_band_p50": 15.7895,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "defensive_save",
+            "resignation_rescue"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "premature_resign_rate": {
+          "pillar": "Conversion & Grit",
+          "label": "Premature Resignation Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "iqr": 0.0001,
+          "next_band_p50": 0.0,
+          "elo_per_sd": 7.94,
+          "mapped_motifs": [
+            "resignation_rescue"
+          ],
+          "longitudinal_elo_per_sd": 3.69
+        },
+        "impulsive_blunder_rate": {
+          "pillar": "Clock & Tilt",
+          "label": "Impulsive Blunder Rate (\u22645s, >20% Clock)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 1.7457,
+          "p50": 2.9272,
+          "p75": 4.3679,
+          "iqr": 2.6222,
+          "next_band_p50": 2.4973,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "time_trouble_collapse": {
+          "pillar": "Clock & Tilt",
+          "label": "Time-Trouble Blunder Delta",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": -5.9282,
+          "p50": -0.7353,
+          "p75": 5.0757,
+          "iqr": 11.0039,
+          "next_band_p50": 0.0,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc",
+            "low_voc_clock_burn"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "tempo_contagion_rho": {
+          "pillar": "Clock & Tilt",
+          "label": "Tempo Contagion (\u03c1)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.1758,
+          "p50": 0.2211,
+          "p75": 0.2673,
+          "iqr": 0.0915,
+          "next_band_p50": 0.2372,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "strategic_drift_per_game": {
+          "pillar": "Geometry & Strategy",
+          "label": "Strategic Drift Windows / Game",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.1081,
+          "p50": 0.1842,
+          "p75": 0.2727,
+          "iqr": 0.1646,
+          "next_band_p50": 0.2143,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "missed_quiet_move",
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "beginner_magnet_rate": {
+          "pillar": "Tactical Discipline",
+          "label": "Beginner Magnet Rate (Maia-3)",
+          "direction": "lower_is_better",
+          "tier": "B",
+          "p25": 1.8472,
+          "p50": 2.8491,
+          "p75": 4.0,
+          "iqr": 2.1528,
+          "next_band_p50": 2.1505,
+          "elo_per_sd": 20.25,
+          "mapped_motifs": [
+            "beginner_magnet"
+          ],
+          "longitudinal_elo_per_sd": 5.47
+        },
+        "mean_tension": {
+          "pillar": "Geometry & Strategy",
+          "label": "Sustained Strategic Tension (Cerioli)",
+          "direction": "higher_is_better",
+          "tier": "B",
+          "p25": 7.0256,
+          "p50": 7.5246,
+          "p75": 8.0417,
+          "iqr": 1.016,
+          "next_band_p50": 7.6581,
+          "elo_per_sd": 25.19,
+          "mapped_motifs": [
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 6.16
+        },
+        "fragility_blunder_lift": {
+          "pillar": "Geometry & Strategy",
+          "label": "Graph Fragility Blunder Sensitivity",
+          "direction": "lower_is_better",
+          "tier": "B",
+          "p25": -0.0174,
+          "p50": 0.0144,
+          "p75": 0.0499,
+          "iqr": 0.0672,
+          "next_band_p50": 0.0148,
+          "elo_per_sd": 0.41,
+          "mapped_motifs": [
+            "tactical_threat",
+            "defensive_save"
+          ],
+          "longitudinal_elo_per_sd": 0.67
+        }
+      }
+    },
+    "1800-2000": {
+      "n_players": 10007,
+      "metrics": {
+        "opening_acc": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 89.6091,
+          "p50": 91.0334,
+          "p75": 92.3193,
+          "iqr": 2.7102,
+          "next_band_p50": 92.625,
+          "elo_per_sd": 110.46,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 17.82
+        },
+        "win_pct_at_ply20": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Survival (Win% at Move 10)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 48.4609,
+          "p50": 51.3059,
+          "p75": 53.9995,
+          "iqr": 5.5386,
+          "next_band_p50": 51.7324,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "opening_blunder_rate": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Blunder Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 2.0833,
+          "p50": 3.2407,
+          "p75": 4.6875,
+          "iqr": 2.6042,
+          "next_band_p50": 2.0299,
+          "elo_per_sd": 16.54,
+          "mapped_motifs": [
+            "opening_deviation",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 0.48
+        },
+        "middlegame_acc": {
+          "pillar": "Tactical Discipline",
+          "label": "Middlegame Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 84.9419,
+          "p50": 86.3083,
+          "p75": 87.655,
+          "iqr": 2.7132,
+          "next_band_p50": 87.5678,
+          "elo_per_sd": 26.49,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 4.21
+        },
+        "major_blunder_rate": {
+          "pillar": "Tactical Discipline",
+          "label": "Major Blunder Rate (\u0394Win \u2265 15%)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 4.6816,
+          "p50": 5.6282,
+          "p75": 6.6317,
+          "iqr": 1.9501,
+          "next_band_p50": 4.6716,
+          "elo_per_sd": 21.99,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "missed_fork",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 2.88
+        },
+        "quiet_miss_gap": {
+          "pillar": "Tactical Discipline",
+          "label": "Quiet vs. Forcing Blunder Gap",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 1.6891,
+          "p50": 3.7365,
+          "p75": 5.7547,
+          "iqr": 4.0656,
+          "next_band_p50": 3.0574,
+          "elo_per_sd": 3.94,
+          "mapped_motifs": [
+            "missed_quiet_move"
+          ],
+          "longitudinal_elo_per_sd": 2.47
+        },
+        "repertoire_entropy": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Repertoire Breadth (Entropy)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 3.2776,
+          "p50": 3.687,
+          "p75": 4.1268,
+          "iqr": 0.8492,
+          "next_band_p50": 3.8522,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "endgame_acc": {
+          "pillar": "Endgame Technique",
+          "label": "Endgame Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 89.7621,
+          "p50": 91.7306,
+          "p75": 93.4073,
+          "iqr": 3.6452,
+          "next_band_p50": 92.132,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "endgame_precision"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "endgame_blunder_rate": {
+          "pillar": "Endgame Technique",
+          "label": "Endgame Blunder Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 2.5789,
+          "p50": 4.0953,
+          "p75": 6.1033,
+          "iqr": 3.5245,
+          "next_band_p50": 3.7639,
+          "elo_per_sd": 4.22,
+          "mapped_motifs": [
+            "endgame_precision"
+          ],
+          "longitudinal_elo_per_sd": 1.59
+        },
+        "winning_conversion_pct": {
+          "pillar": "Conversion & Grit",
+          "label": "Winning Conversion (\u226580% Win \u2192 Win)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 60.0,
+          "p50": 75.0,
+          "p75": 85.7143,
+          "iqr": 25.7143,
+          "next_band_p50": 80.0,
+          "elo_per_sd": 12.01,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 3.8
+        },
+        "resilience_save_pct": {
+          "pillar": "Conversion & Grit",
+          "label": "Defensive Resilience (\u226420% Win \u2192 Save)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 7.6923,
+          "p50": 15.7895,
+          "p75": 26.6667,
+          "iqr": 18.9744,
+          "next_band_p50": 15.7895,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "defensive_save",
+            "resignation_rescue"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "premature_resign_rate": {
+          "pillar": "Conversion & Grit",
+          "label": "Premature Resignation Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "iqr": 0.0001,
+          "next_band_p50": 0.0,
+          "elo_per_sd": 6.92,
+          "mapped_motifs": [
+            "resignation_rescue"
+          ],
+          "longitudinal_elo_per_sd": 3.33
+        },
+        "impulsive_blunder_rate": {
+          "pillar": "Clock & Tilt",
+          "label": "Impulsive Blunder Rate (\u22645s, >20% Clock)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 1.4959,
+          "p50": 2.4973,
+          "p75": 3.713,
+          "iqr": 2.217,
+          "next_band_p50": 1.996,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "time_trouble_collapse": {
+          "pillar": "Clock & Tilt",
+          "label": "Time-Trouble Blunder Delta",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": -4.4158,
+          "p50": 0.0,
+          "p75": 5.2081,
+          "iqr": 9.6239,
+          "next_band_p50": 1.3654,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc",
+            "low_voc_clock_burn"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "tempo_contagion_rho": {
+          "pillar": "Clock & Tilt",
+          "label": "Tempo Contagion (\u03c1)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.1922,
+          "p50": 0.2372,
+          "p75": 0.2833,
+          "iqr": 0.0911,
+          "next_band_p50": 0.2519,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "strategic_drift_per_game": {
+          "pillar": "Geometry & Strategy",
+          "label": "Strategic Drift Windows / Game",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.1333,
+          "p50": 0.2143,
+          "p75": 0.3125,
+          "iqr": 0.1792,
+          "next_band_p50": 0.2308,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "missed_quiet_move",
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "beginner_magnet_rate": {
+          "pillar": "Tactical Discipline",
+          "label": "Beginner Magnet Rate (Maia-3)",
+          "direction": "lower_is_better",
+          "tier": "B",
+          "p25": 1.2821,
+          "p50": 2.1505,
+          "p75": 3.1346,
+          "iqr": 1.8525,
+          "next_band_p50": 1.4706,
+          "elo_per_sd": 18.58,
+          "mapped_motifs": [
+            "beginner_magnet"
+          ],
+          "longitudinal_elo_per_sd": 4.6
+        },
+        "mean_tension": {
+          "pillar": "Geometry & Strategy",
+          "label": "Sustained Strategic Tension (Cerioli)",
+          "direction": "higher_is_better",
+          "tier": "B",
+          "p25": 7.163,
+          "p50": 7.6581,
+          "p75": 8.1716,
+          "iqr": 1.0086,
+          "next_band_p50": 7.8144,
+          "elo_per_sd": 23.32,
+          "mapped_motifs": [
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 5.61
+        },
+        "fragility_blunder_lift": {
+          "pillar": "Geometry & Strategy",
+          "label": "Graph Fragility Blunder Sensitivity",
+          "direction": "lower_is_better",
+          "tier": "B",
+          "p25": -0.0176,
+          "p50": 0.0148,
+          "p75": 0.0521,
+          "iqr": 0.0697,
+          "next_band_p50": 0.0127,
+          "elo_per_sd": 0.23,
+          "mapped_motifs": [
+            "tactical_threat",
+            "defensive_save"
+          ],
+          "longitudinal_elo_per_sd": 0.6
+        }
+      }
+    },
+    "2000-2200": {
+      "n_players": 6751,
+      "metrics": {
+        "opening_acc": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 91.426,
+          "p50": 92.625,
+          "p75": 93.6843,
+          "iqr": 2.2583,
+          "next_band_p50": 92.625,
+          "elo_per_sd": 91.49,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 13.69
+        },
+        "win_pct_at_ply20": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Survival (Win% at Move 10)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 49.4779,
+          "p50": 51.7324,
+          "p75": 53.9629,
+          "iqr": 4.485,
+          "next_band_p50": 51.7324,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "opening_blunder_rate": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Blunder Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 1.1719,
+          "p50": 2.0299,
+          "p75": 3.125,
+          "iqr": 1.9531,
+          "next_band_p50": 2.0299,
+          "elo_per_sd": 9.78,
+          "mapped_motifs": [
+            "opening_deviation",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 0.62
+        },
+        "middlegame_acc": {
+          "pillar": "Tactical Discipline",
+          "label": "Middlegame Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 86.3285,
+          "p50": 87.5678,
+          "p75": 88.922,
+          "iqr": 2.5935,
+          "next_band_p50": 87.5678,
+          "elo_per_sd": 21.66,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 3.72
+        },
+        "major_blunder_rate": {
+          "pillar": "Tactical Discipline",
+          "label": "Major Blunder Rate (\u0394Win \u2265 15%)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 3.8103,
+          "p50": 4.6716,
+          "p75": 5.526,
+          "iqr": 1.7158,
+          "next_band_p50": 4.6716,
+          "elo_per_sd": 16.58,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "missed_fork",
+            "tactical_threat"
+          ],
+          "longitudinal_elo_per_sd": 2.33
+        },
+        "quiet_miss_gap": {
+          "pillar": "Tactical Discipline",
+          "label": "Quiet vs. Forcing Blunder Gap",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 1.207,
+          "p50": 3.0574,
+          "p75": 4.8391,
+          "iqr": 3.6321,
+          "next_band_p50": 3.0574,
+          "elo_per_sd": 3.47,
+          "mapped_motifs": [
+            "missed_quiet_move"
+          ],
+          "longitudinal_elo_per_sd": 2.32
+        },
+        "repertoire_entropy": {
+          "pillar": "Opening & Survival",
+          "label": "Opening Repertoire Breadth (Entropy)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 3.4548,
+          "p50": 3.8522,
+          "p75": 4.3005,
+          "iqr": 0.8457,
+          "next_band_p50": 3.8522,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "opening_deviation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "endgame_acc": {
+          "pillar": "Endgame Technique",
+          "label": "Endgame Accuracy",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 90.3261,
+          "p50": 92.132,
+          "p75": 93.6516,
+          "iqr": 3.3255,
+          "next_band_p50": 92.132,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "endgame_precision"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "endgame_blunder_rate": {
+          "pillar": "Endgame Technique",
+          "label": "Endgame Blunder Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 2.4342,
+          "p50": 3.7639,
+          "p75": 5.5355,
+          "iqr": 3.1013,
+          "next_band_p50": 3.7639,
+          "elo_per_sd": 3.88,
+          "mapped_motifs": [
+            "endgame_precision"
+          ],
+          "longitudinal_elo_per_sd": 1.41
+        },
+        "winning_conversion_pct": {
+          "pillar": "Conversion & Grit",
+          "label": "Winning Conversion (\u226580% Win \u2192 Win)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 66.6667,
+          "p50": 80.0,
+          "p75": 89.6552,
+          "iqr": 22.9885,
+          "next_band_p50": 80.0,
+          "elo_per_sd": 11.22,
+          "mapped_motifs": [
+            "personal_blindspot",
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 3.86
+        },
+        "resilience_save_pct": {
+          "pillar": "Conversion & Grit",
+          "label": "Defensive Resilience (\u226420% Win \u2192 Save)",
+          "direction": "higher_is_better",
+          "tier": "A",
+          "p25": 6.6667,
+          "p50": 15.7895,
+          "p75": 26.3158,
+          "iqr": 19.6491,
+          "next_band_p50": 15.7895,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "defensive_save",
+            "resignation_rescue"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "premature_resign_rate": {
+          "pillar": "Conversion & Grit",
+          "label": "Premature Resignation Rate",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "iqr": 0.0001,
+          "next_band_p50": 0.0,
+          "elo_per_sd": 7.65,
+          "mapped_motifs": [
+            "resignation_rescue"
+          ],
+          "longitudinal_elo_per_sd": 4.06
+        },
+        "impulsive_blunder_rate": {
+          "pillar": "Clock & Tilt",
+          "label": "Impulsive Blunder Rate (\u22645s, >20% Clock)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 1.1633,
+          "p50": 1.996,
+          "p75": 2.96,
+          "iqr": 1.7967,
+          "next_band_p50": 1.996,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "time_trouble_collapse": {
+          "pillar": "Clock & Tilt",
+          "label": "Time-Trouble Blunder Delta",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": -2.8571,
+          "p50": 1.3654,
+          "p75": 5.8323,
+          "iqr": 8.6895,
+          "next_band_p50": 1.3654,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc",
+            "low_voc_clock_burn"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "tempo_contagion_rho": {
+          "pillar": "Clock & Tilt",
+          "label": "Tempo Contagion (\u03c1)",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.2085,
+          "p50": 0.2519,
+          "p75": 0.2967,
+          "iqr": 0.0883,
+          "next_band_p50": 0.2519,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "impulsive_high_voc"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "strategic_drift_per_game": {
+          "pillar": "Geometry & Strategy",
+          "label": "Strategic Drift Windows / Game",
+          "direction": "lower_is_better",
+          "tier": "A",
+          "p25": 0.1429,
+          "p50": 0.2308,
+          "p75": 0.3333,
+          "iqr": 0.1905,
+          "next_band_p50": 0.2308,
+          "elo_per_sd": 0.0,
+          "mapped_motifs": [
+            "missed_quiet_move",
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 0.0
+        },
+        "beginner_magnet_rate": {
+          "pillar": "Tactical Discipline",
+          "label": "Beginner Magnet Rate (Maia-3)",
+          "direction": "lower_is_better",
+          "tier": "B",
+          "p25": 0.5979,
+          "p50": 1.4706,
+          "p75": 2.381,
+          "iqr": 1.783,
+          "next_band_p50": 1.4706,
+          "elo_per_sd": 14.98,
+          "mapped_motifs": [
+            "beginner_magnet"
+          ],
+          "longitudinal_elo_per_sd": 3.76
+        },
+        "mean_tension": {
+          "pillar": "Geometry & Strategy",
+          "label": "Sustained Strategic Tension (Cerioli)",
+          "direction": "higher_is_better",
+          "tier": "B",
+          "p25": 7.2651,
+          "p50": 7.8144,
+          "p75": 8.3636,
+          "iqr": 1.0985,
+          "next_band_p50": 7.8144,
+          "elo_per_sd": 20.12,
+          "mapped_motifs": [
+            "premature_liquidation"
+          ],
+          "longitudinal_elo_per_sd": 5.27
+        },
+        "fragility_blunder_lift": {
+          "pillar": "Geometry & Strategy",
+          "label": "Graph Fragility Blunder Sensitivity",
+          "direction": "lower_is_better",
+          "tier": "B",
+          "p25": -0.0245,
+          "p50": 0.0127,
+          "p75": 0.0572,
+          "iqr": 0.0818,
+          "next_band_p50": 0.0127,
+          "elo_per_sd": 0.11,
+          "mapped_motifs": [
+            "tactical_threat",
+            "defensive_save"
+          ],
+          "longitudinal_elo_per_sd": 0.77
+        }
+      }
+    }
+  }
+}

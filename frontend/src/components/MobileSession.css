@@ -1,0 +1,134 @@
+.mobile-session {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  z-index: 80;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--surface-0);
+  color: var(--ink-primary);
+  container-type: size;
+  overflow: clip;
+}
+.session-grid {
+  height: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 3rem min(100cqw + var(--eval-space, 0px), 44rem, 100cqh - 17rem) 1fr;
+  grid-template-areas: "header" "board" "controls";
+}
+.session-grid header { grid-area: header; }
+.session-grid header button, .session-panel > div:first-child button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.session-board {
+  grid-area: board;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.session-board > div {
+  width: min(100cqw, 100cqh - var(--eval-height, 0px));
+}
+.session-board.review { --eval-height: 28px; }
+@media (width >= 40rem) {
+  .session-board.review { --eval-height: -36px; }
+}
+.session-controls, .session-panel {
+  grid-area: controls;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 3rem minmax(0, 1fr) auto;
+}
+.session-summary {
+  text-align: left;
+  margin: 4px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  overflow: hidden;
+  container-type: size;
+}
+.session-summary > span { max-width: 100%; }
+.session-message {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  font-size: 14px;
+  line-height: 20px;
+  margin-top: 4px;
+  color: var(--ink-muted);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+@container (min-height: 128px) { .session-message { -webkit-line-clamp: 2; } }
+@container (min-height: 180px) { .session-message { -webkit-line-clamp: 3; } }
+.session-link { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: #6ee7b7; }
+html.light .session-link { color: #047857; }
+.session-actions { padding: 8px 12px 12px; }
+.session-actions button { height: 48px; border-radius: 12px; font-size: 14px; }
+.session-actions button:disabled { opacity: .36; }
+.session-actions button:active:enabled, .session-summary:active { filter: brightness(1.2); transform: scale(.985); }
+.session-panel:not([hidden]) {
+  position: relative;
+  z-index: 5;
+  grid-template-rows: auto 1fr;
+  background: var(--surface-1);
+  border-top: 1px solid var(--hairline-strong);
+}
+.session-panel[hidden] { display: none; }
+.session-panel[data-expanded=true] { grid-area: 1 / 1 / -1 / -1; z-index: 60; }
+.session-moves {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-inline: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  overscroll-behavior-x: contain;
+}
+.session-moves button { flex: none; padding: 10px; border-radius: 10px; }
+.session-moves [aria-current] { background: #34d39929; color: #6ee7b7; }
+html.light .session-moves [aria-current] { color: #047857; }
+@container (aspect-ratio > 1) {
+  .session-grid {
+    max-width: none;
+    grid-template-columns: min(100cqh, 54cqw) minmax(0, 1fr);
+    grid-template-rows: 3rem 1fr;
+    grid-template-areas: "board header" "board controls";
+  }
+}
+.session-hints > div { gap: 10px; }
+.session-hints button { flex: 1; justify-content: center; }
+.session-hints button:first-child { background: #34d399; color: #08251d; font-weight: 600; }
+.session-grid:not([data-review]) .session-controls {
+  grid-template-rows: minmax(0, 1fr) 3rem auto;
+}
+@media (width < 40rem) {
+  .session-grid[data-review] { --eval-space: 28px; }
+}
+@container (min-height: 150px) {
+  .session-summary > span:first-child { margin-top: 20px; }
+  .session-summary .session-link {
+    width: 100%;
+    margin-top: auto;
+    justify-content: space-between;
+    height: 48px;
+    border-top: 1px solid var(--hairline);
+  }
+  .session-summary strong { font-size: 18px; }
+  .session-message { margin-top: 10px; font-size: 15px; line-height: 22px; }
+}

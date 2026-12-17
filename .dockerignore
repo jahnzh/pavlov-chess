@@ -1,0 +1,16 @@
+.git
+.env*
+**/__pycache__
+**/*.pyc
+**/*.db*
+**/*.sqlite*
+**/*.pem
+**/*.key
+**/*.pgn
+backend/data
+backend/bin
+backend/.venv
+frontend/node_modules
+frontend/dist
+frontend/*.tsbuildinfo
+experiments
