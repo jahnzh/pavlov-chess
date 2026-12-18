@@ -721,7 +721,7 @@ def _repair_stale_puzzle_cues(db_path: Path = DB_PATH) -> None:
         pass
 
 
-def get_settings(db_path: Path = DB_PATH) -> dict[str, str]:
+def get_settings(db_path: Path | None = None) -> dict[str, str]:
     with db_read(db_path) as conn:
         rows = conn.execute("SELECT key, value FROM settings").fetchall()
         res = dict(DEFAULT_SETTINGS)
@@ -730,7 +730,7 @@ def get_settings(db_path: Path = DB_PATH) -> dict[str, str]:
         return res
 
 
-def update_settings(updates: dict[str, Any], db_path: Path = DB_PATH) -> dict[str, str]:
+def update_settings(updates: dict[str, Any], db_path: Path | None = None) -> dict[str, str]:
     with db_write(db_path) as conn:
         for k, v in updates.items():
             if v is None:

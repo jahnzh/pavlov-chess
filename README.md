@@ -2,6 +2,14 @@
 
 Pavlov is a self-hosted chess trainer for desktop and mobile. It imports your games from Lichess, Chess.com or PGN and turns positions from those games into spaced reviews.
 
+## Play on Lichess
+
+Open **Play → Connect Lichess** and authorize the [Lichess Board API](https://lichess.org/api#tag/Board) with your human account. This permission is separate from importing games by username. Choose **Anyone** for rapid or classical matchmaking, or challenge a friend by username. Casual is the default. Use **Resume a game** to pick up a compatible standard game.
+
+During play the live board shows clocks and moves. Coaching, engine suggestions and evaluations are unavailable. After a completed game Pavlov imports the result into Game Studio and queues review if automatic analysis is enabled. Aborted games are skipped.
+
+Serve Pavlov over HTTPS or localhost. Preserve the original Host header, allow the OAuth callback at `/api/play/callback` and disable proxy buffering for `/api/play/`. Run one backend process because pending OAuth requests and matchmaking are in memory. Protect `backend/data/auth.db` and its backups. It holds the `board:play` access tokens outside individual game backups. **Disconnect** revokes play access and leaves imported games intact.
+
 ## Review a game
 
 Open Game Studio and select a move in the Coach Brief. Hover over a linked observation for the supporting numbers, or tap it on mobile. Standout moves show the resulting board. Suggestions take you back to the decision. A piece comparison opens Piece Impact and shows how much each piece contributed relative to its usual material value.

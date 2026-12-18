@@ -33,7 +33,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   // Never cache SSE streams
-  if (url.pathname.startsWith('/api/events')) return;
+  if (url.pathname.startsWith('/api/events') || url.pathname.startsWith('/api/play/')) return;
 
   // Network-first with offline cache fallback for training & games APIs
   if (url.pathname.startsWith('/api/')) {

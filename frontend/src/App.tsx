@@ -12,12 +12,15 @@ import { GameAnalyzerPage } from './pages/GameAnalyzerPage';
 import { InsightsPage } from './pages/InsightsPage';
 import { OpeningsPage } from './pages/OpeningsPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { PlayPage } from './pages/PlayPage';
+import { LiveGame } from './pages/LiveGame';
+import { play, type ActiveGame } from './api/play';
 import { SparringPage, type SparringSeed } from './pages/SparringPage';
 import { TrainerPage } from './pages/TrainerPage';
 import type { AchievementItem, LearnerProfile, LiveEvent } from './types/chess';
 import { soundEngine } from './utils/sound';
 
-const VALID_TABS: NavTab[] = ['home', 'database', 'analyzer', 'trainer', 'spar', 'openings', 'insights', 'achievements', 'settings', 'admin'];
+const VALID_TABS: NavTab[] = ['home', 'database', 'analyzer', 'trainer', 'play', 'spar', 'openings', 'insights', 'achievements', 'settings', 'admin'];
 
 function parseHashRoute(): { tab: NavTab; gameId: string | null } {
   try {
@@ -45,6 +48,21 @@ export function App() {
   const [selectedGameId, setSelectedGameId] = useState<string | null>(initialRoute.gameId);
   const [selectedGamePly, setSelectedGamePly] = useState<number | null>(null);
   const [exploreSeed, setExploreSeed] = useState<{ fen: string; orientation: 'white' | 'black'; tick: number } | null>(null);
+  const [practiceRep, setPracticeRep] = useState(false);
+  const [liveGame, setLiveGame] = useState<ActiveGame | null>(null);
+  useEffect(() => {
+    if (!authUser || liveGame) return;
+    let stale = false;
+    const recover = () => {
+      play.status().then(({ username, gameId }) => {
+        if (!stale && username && gameId) setLiveGame({ username, gameId });
+      }).catch(() => {});
+    };
+    recover();
+    window.addEventListener('focus', recover);
+    return () => { stale = true; window.removeEventListener('focus', recover); };
+  }, [authUser, liveGame]);
+
   const [sparringSeed, setSparringSeed] = useState<SparringSeed | null>(null);
   const [motifBankSeed, setMotifBankSeed] = useState<{ theme: string; tick: number } | null>(null);
   const [repertoireSeed, setRepertoireSeed] = useState<{ repId: string | null; tick: number } | null>(null);
@@ -308,6 +326,16 @@ export function App() {
     );
   }
 
+  if (liveGame) {
+    return <LiveGame game={liveGame} theme={boardTheme} onFinish={id => {
+      setLiveGame(null);
+      if (id) {
+        setRefreshTick(n => n + 1);
+        handleOpenGame(id);
+      } else setActiveTab('play');
+    }}/>;
+  }
+
   return (
     <Layout
       activeTab={activeTab}
@@ -367,9 +395,23 @@ export function App() {
         />
       )}
 
+      {activeTab === 'play' && (
+        <PlayPage onGame={setLiveGame} practice={mode => {
+          if (mode === 'puzzles') {
+            setMotifBankSeed(null);
+            setRepertoireSeed(null);
+            setActiveTab('trainer');
+            return;
+          }
+          setSparringSeed(null);
+          setPracticeRep(mode === 'repertoire');
+          setActiveTab('spar');
+        }}/>
+      )}
       {activeTab === 'spar' && (
         <SparringPage
           boardTheme={boardTheme}
+          initialMode={practiceRep && !sparringSeed ? 'repertoire' : 'free'}
           seed={sparringSeed}
           onOpenGame={handleOpenGame}
         />

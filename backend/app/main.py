@@ -8,7 +8,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.analysis.stockfish_engine import StockfishService
-from app.api import agent, auth, feedback, games, insights, openings, puzzles, sparring, sync_settings, training
+from app.api import agent, auth, feedback, games, insights, openings, play, puzzles, sparring, sync_settings, training
 from app.config import FRONTEND_DIST_DIR, STOCKFISH_PATH, USERS_DB_DIR
 from app.db.auth_db import SESSION_COOKIE_NAME, get_user_by_session, init_auth_db, resolve_user_db_path
 from app.db.database import CURRENT_DB_PATH, CURRENT_USER_ID, init_db
@@ -61,6 +61,11 @@ async def tenant_auth_middleware(request: Request, call_next):
         user = get_user_by_session(request.cookies.get(SESSION_COOKIE_NAME))
         if not user:
             return JSONResponse({"detail": "Authentication required"}, status_code=401)
+        if user.get("live_game") and path.startswith((
+            "/api/agent/", "/api/openings/", "/api/sparring/", "/api/training/explain-move",
+            "/api/games/piece-shap", "/api/games/eval-fen", "/api/games/similar",
+        )):
+            return JSONResponse({"detail": "Analysis is paused during live games."}, status_code=409)
         db_p = resolve_user_db_path(user["db_filename"])
         tok_db = CURRENT_DB_PATH.set(db_p)
         tok_uid = CURRENT_USER_ID.set(int(user["id"]))
@@ -76,6 +81,7 @@ app.include_router(auth.router)
 app.include_router(agent.router)
 app.include_router(feedback.router)
 app.include_router(games.router)
+app.include_router(play.router)
 app.include_router(training.router)
 app.include_router(puzzles.router)
 app.include_router(sparring.router)

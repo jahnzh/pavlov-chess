@@ -31,6 +31,14 @@ CREATE TABLE IF NOT EXISTS users (
     last_login_at INTEGER NOT NULL DEFAULT 0
 );
 
+-- Play authorization belongs to the account, outside downloadable game databases.
+CREATE TABLE IF NOT EXISTS lichess_play (
+    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    username TEXT NOT NULL,
+    access_token TEXT NOT NULL,
+    game_id TEXT
+);
+
 CREATE TABLE IF NOT EXISTS sessions (
     token_hash TEXT PRIMARY KEY,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -213,9 +221,10 @@ def get_user_by_session(raw_token: str | None) -> dict[str, Any] | None:
     with auth_read() as conn:
         row = conn.execute(
             """
-            SELECT u.id, u.username, u.display_name, u.role, u.db_filename, u.is_active, u.created_at, u.last_login_at
+            SELECT u.id, u.username, u.display_name, u.role, u.db_filename, u.is_active, u.created_at, u.last_login_at, lp.game_id AS live_game
             FROM sessions s
             JOIN users u ON u.id = s.user_id
+            LEFT JOIN lichess_play lp ON lp.user_id = u.id
             WHERE s.token_hash = ? AND s.expires_at > ? AND u.is_active = 1
             """,
             (_hash_token(raw_token), now_ms),

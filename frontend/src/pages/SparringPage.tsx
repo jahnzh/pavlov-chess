@@ -37,6 +37,7 @@ export interface SparringSeed {
 }
 
 interface SparringPageProps {
+  initialMode?: 'free' | 'repertoire';
   boardTheme: BoardTheme;
   seed?: SparringSeed | null;
   onOpenGame: (gameId: string) => void;
@@ -44,8 +45,8 @@ interface SparringPageProps {
 
 const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
-export const SparringPage: React.FC<SparringPageProps> = ({ boardTheme, seed = null, onOpenGame }) => {
-  const [mode, setMode] = useState<'free' | 'repertoire' | 'position'>('free');
+export const SparringPage: React.FC<SparringPageProps> = ({ boardTheme, initialMode = 'free', seed = null, onOpenGame }) => {
+  const [mode, setMode] = useState<'free' | 'repertoire' | 'position'>(initialMode);
   const [startFen, setStartFen] = useState<string>(START_FEN);
   const [uciMoves, setUciMoves] = useState<string[]>([]);
   const [playerColor, setPlayerColor] = useState<'white' | 'black'>('white');
@@ -538,7 +539,7 @@ export const SparringPage: React.FC<SparringPageProps> = ({ boardTheme, seed = n
             fen={fen}
             orientation={playerColor}
             theme={boardTheme}
-            interactive={!thinking && !gameOver.over && turn === playerColor}
+            interactive={(mode !== 'repertoire' || !!selectedRepId) && !thinking && !gameOver.over && turn === playerColor}
             onMove={handlePlayerMove}
             lastMove={lastMove}
             arrows={arrows}
@@ -703,6 +704,7 @@ export const SparringPage: React.FC<SparringPageProps> = ({ boardTheme, seed = n
                     }}
                     className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200"
                   >
+                    <option value="" disabled>Choose a repertoire</option>
                     {repertoires.map((r) => (
                       <option key={r.id} value={r.id}>
                         {r.name} ({r.color}, {r.card_count} cards)

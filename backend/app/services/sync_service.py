@@ -103,6 +103,101 @@ def _upsert_game_record(conn, rec: dict[str, Any]) -> bool:
     return cur.rowcount > 0
 
 
+def ingest_lichess_games(
+    username: str, chunk: list[dict[str, Any]], start_idx: int = 0,
+    since_ms: int = 0, auto_queue_limit: int = 1,
+) -> tuple[list[str], int]:
+    """Index confirmed game exports from either account sync or live play."""
+    u_low = username.strip().lower()
+    now_ms = int(time.time() * 1000)
+
+    inserted_loc: list[str] = []
+    newest_loc = since_ms
+    with db_write() as conn:
+        for offset, g in enumerate(chunk):
+            idx = start_idx + offset
+            ext_id = str(g.get("id", ""))
+            if not ext_id:
+                continue
+            gid = f"li_{ext_id}"
+            players = g.get("players") or {}
+            w_user = (players.get("white", {}).get("user") or {})
+            b_user = (players.get("black", {}).get("user") or {})
+            w_name = w_user.get("name") or w_user.get("id") or "White"
+            b_name = b_user.get("name") or b_user.get("id") or "Black"
+            w_elo = int(players.get("white", {}).get("rating") or 1500)
+            b_elo = int(players.get("black", {}).get("rating") or 1500)
+            focus_color = "white" if w_user.get("id", "").lower() == u_low or w_name.lower() == u_low else "black"
+            me_p = players.get(focus_color, {})
+            rdiff = int(me_p.get("ratingDiff") or 0)
+            winner = g.get("winner")
+            if winner == "white":
+                result = "1-0"
+            elif winner == "black":
+                result = "0-1"
+            else:
+                result = "1/2-1/2"
+            if winner is None:
+                focus_result = "draw"
+            elif winner == focus_color:
+                focus_result = "win"
+            else:
+                focus_result = "loss"
+            clk = g.get("clock") or {}
+            tc = f"{int(clk.get('initial', 600)) // 60}+{int(clk.get('increment', 0))}" if clk else g.get("speed", "rapid")
+            op = g.get("opening") or {}
+            op_name = op.get("name") or "Unknown"
+            op_fam = op_name.split(":")[0].strip()
+            eco = op.get("eco") or ""
+            played_at = int(g.get("createdAt") or now_ms)
+            newest_loc = max(newest_loc, played_at)
+            clocks_arr = g.get("clocks") or []
+            pgn_text = g.get("pgn") or ""
+            # Queue newest games automatically for deep analysis; older archive games are light-indexed immediately!
+            a_status = "pending" if (since_ms > 0 or idx < auto_queue_limit) else "indexed"
+            ok = _upsert_game_record(
+                conn,
+                {
+                    "id": gid,
+                    "source": "lichess",
+                    "external_id": ext_id,
+                    "url": f"https://lichess.org/{ext_id}",
+                    "white": w_name,
+                    "black": b_name,
+                    "white_elo": w_elo,
+                    "black_elo": b_elo,
+                    "focus_player": username.strip(),
+                    "focus_color": focus_color,
+                    "result": result,
+                    "focus_result": focus_result,
+                    "status": str(g.get("status", "unknown")),
+                    "time_control": tc,
+                    "speed": str(g.get("speed", "rapid")),
+                    "rated": 1 if g.get("rated", True) else 0,
+                    "eco": eco,
+                    "opening_name": op_name,
+                    "opening_family": op_fam,
+                    "played_at": played_at,
+                    "plies_count": len(clocks_arr),
+                    "rating_diff": rdiff,
+                    "pgn": pgn_text,
+                    "clocks_json": json.dumps(clocks_arr),
+                    "analysis_status": a_status,
+                    "briefing_seen": 0 if a_status == "pending" else 1,
+                    "created_at": now_ms,
+                },
+            )
+            if ok:
+                plies_cnt, eco2, op2, clk2 = _index_game_light_positions(conn, gid, pgn_text, focus_color)
+                if plies_cnt > 0:
+                    conn.execute(
+                        "UPDATE games SET plies_count = ?, eco = COALESCE(NULLIF(eco,''), ?), opening_name = CASE WHEN opening_name='Unknown' AND ?!='' THEN ? ELSE opening_name END, opening_family = CASE WHEN opening_family='Unknown' AND ?!='' THEN ? ELSE opening_family END, clocks_json = CASE WHEN clocks_json='[]' AND ?!='' THEN ? ELSE clocks_json END WHERE id = ?",
+                        (plies_cnt, eco2, op2, op2, op2, op2.split(":")[0].strip(), json.dumps(clk2) if clk2 else "", json.dumps(clk2), gid),
+                    )
+                inserted_loc.append(gid)
+    return inserted_loc, newest_loc
+
+
 async def sync_lichess_account(
     username: str,
     token: str = "",
@@ -128,6 +223,7 @@ async def sync_lichess_account(
         "clocks": "true",
         "opening": "true",
         "pgnInJson": "true",
+        "ongoing": "false",
     }
     if max_games and max_games > 0:
         params["max"] = max_games
@@ -137,101 +233,8 @@ async def sync_lichess_account(
         params["perfType"] = perf_type
 
     url = f"https://lichess.org/api/games/user/{username.strip()}"
-    u_low = username.strip().lower()
-    now_ms = int(time.time() * 1000)
-
     def _ingest_chunk(chunk: list[dict[str, Any]], start_idx: int) -> tuple[list[str], int]:
-        inserted_loc: list[str] = []
-        newest_loc = since_ms
-        with db_write() as conn:
-            for offset, g in enumerate(chunk):
-                idx = start_idx + offset
-                ext_id = str(g.get("id", ""))
-                if not ext_id:
-                    continue
-                gid = f"li_{ext_id}"
-                players = g.get("players") or {}
-                w_user = (players.get("white", {}).get("user") or {})
-                b_user = (players.get("black", {}).get("user") or {})
-                w_name = w_user.get("name") or w_user.get("id") or "White"
-                b_name = b_user.get("name") or b_user.get("id") or "Black"
-                w_elo = int(players.get("white", {}).get("rating") or 1500)
-                b_elo = int(players.get("black", {}).get("rating") or 1500)
-
-                focus_color = "white" if w_user.get("id", "").lower() == u_low or w_name.lower() == u_low else "black"
-                me_p = players.get(focus_color, {})
-                rdiff = int(me_p.get("ratingDiff") or 0)
-
-                winner = g.get("winner")
-                if winner == "white":
-                    result = "1-0"
-                elif winner == "black":
-                    result = "0-1"
-                else:
-                    result = "1/2-1/2"
-
-                if winner is None:
-                    focus_result = "draw"
-                elif winner == focus_color:
-                    focus_result = "win"
-                else:
-                    focus_result = "loss"
-
-                clk = g.get("clock") or {}
-                tc = f"{int(clk.get('initial', 600)) // 60}+{int(clk.get('increment', 0))}" if clk else g.get("speed", "rapid")
-                op = g.get("opening") or {}
-                op_name = op.get("name") or "Unknown"
-                op_fam = op_name.split(":")[0].strip()
-                eco = op.get("eco") or ""
-                played_at = int(g.get("createdAt") or now_ms)
-                newest_loc = max(newest_loc, played_at)
-                clocks_arr = g.get("clocks") or []
-                pgn_text = g.get("pgn") or ""
-
-                # Queue newest games automatically for deep analysis; older archive games are light-indexed immediately!
-                a_status = "pending" if (since_ms > 0 or idx < auto_queue_limit) else "indexed"
-
-                ok = _upsert_game_record(
-                    conn,
-                    {
-                        "id": gid,
-                        "source": "lichess",
-                        "external_id": ext_id,
-                        "url": f"https://lichess.org/{ext_id}",
-                        "white": w_name,
-                        "black": b_name,
-                        "white_elo": w_elo,
-                        "black_elo": b_elo,
-                        "focus_player": username.strip(),
-                        "focus_color": focus_color,
-                        "result": result,
-                        "focus_result": focus_result,
-                        "status": str(g.get("status", "unknown")),
-                        "time_control": tc,
-                        "speed": str(g.get("speed", "rapid")),
-                        "rated": 1 if g.get("rated", True) else 0,
-                        "eco": eco,
-                        "opening_name": op_name,
-                        "opening_family": op_fam,
-                        "played_at": played_at,
-                        "plies_count": len(clocks_arr),
-                        "rating_diff": rdiff,
-                        "pgn": pgn_text,
-                        "clocks_json": json.dumps(clocks_arr),
-                        "analysis_status": a_status,
-                        "briefing_seen": 0 if a_status == "pending" else 1,
-                        "created_at": now_ms,
-                    },
-                )
-                if ok:
-                    plies_cnt, eco2, op2, clk2 = _index_game_light_positions(conn, gid, pgn_text, focus_color)
-                    if plies_cnt > 0:
-                        conn.execute(
-                            "UPDATE games SET plies_count = ?, eco = COALESCE(NULLIF(eco,''), ?), opening_name = CASE WHEN opening_name='Unknown' AND ?!='' THEN ? ELSE opening_name END, opening_family = CASE WHEN opening_family='Unknown' AND ?!='' THEN ? ELSE opening_family END, clocks_json = CASE WHEN clocks_json='[]' AND ?!='' THEN ? ELSE clocks_json END WHERE id = ?",
-                            (plies_cnt, eco2, op2, op2, op2, op2.split(":")[0].strip(), json.dumps(clk2) if clk2 else "", json.dumps(clk2), gid),
-                        )
-                    inserted_loc.append(gid)
-        return inserted_loc, newest_loc
+        return ingest_lichess_games(username, chunk, start_idx, since_ms, auto_queue_limit)
 
     total_fetched = 0
     inserted_ids: list[str] = []

@@ -25,7 +25,7 @@ import {
 import type { AchievementItem, LiveEvent } from '../types/chess';
 import { InfoTooltip } from './InfoTooltip';
 
-export type NavTab = 'home' | 'database' | 'analyzer' | 'trainer' | 'spar' | 'openings' | 'insights' | 'achievements' | 'settings' | 'admin';
+export type NavTab = 'home' | 'database' | 'analyzer' | 'trainer' | 'play' | 'spar' | 'openings' | 'insights' | 'achievements' | 'settings' | 'admin';
 
 interface LayoutProps {
   activeTab: NavTab;
@@ -147,7 +147,7 @@ export const Layout: React.FC<LayoutProps> = ({
       badgeBody: 'Personal puzzles and opening lines ready for review.',
     },
     { id: 'database', label: 'Games', short: 'Games', icon: <Database className="w-[18px] h-[18px]" /> },
-    { id: 'spar', label: 'Spar', short: 'Spar', icon: <Swords className="w-[18px] h-[18px]" /> },
+    { id: 'play', label: 'Play', short: 'Play', icon: <Swords className="w-[18px] h-[18px]" /> },
     { id: 'openings', label: 'Openings', short: 'Book', icon: <BookOpen className="w-[18px] h-[18px]" /> },
     { id: 'insights', label: 'Insights', short: 'Insights', icon: <Activity className="w-[18px] h-[18px]" /> },
     {
