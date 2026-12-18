@@ -110,6 +110,7 @@ export interface PlyRecord {
   uci: string;
   sf_best_uci: string;
   sf_best_san: string;
+  sf_multipv?: Array<{ move_uci: string; win_pct_stm: number; pv_san: string }>;
   sf_best_cp: number;
   sf_best_win: number;
   played_win: number;

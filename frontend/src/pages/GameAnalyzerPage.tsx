@@ -25,6 +25,7 @@ import {
 import { Chess } from 'chess.js';
 import { api } from '../api/client';
 import { ChessBoard, MoveBadgeCircle, type BoardArrow, type BoardPlayerStrip } from '../components/ChessBoard';
+import { MistakeReview, reviewPositions } from '../components/MistakeReview';
 import { CoachBrief } from '../components/CoachBrief';
 import { EvalCharts } from '../components/EvalCharts';
 import { InfoTooltip, MOTIF_EXPLANATIONS } from '../components/InfoTooltip';
@@ -67,6 +68,8 @@ export const GameAnalyzerPage: React.FC<GameAnalyzerPageProps> = ({
   const [loadError, setLoadError] = useState('');
   const [analyzingPoll, setAnalyzingPoll] = useState(false);
   const mobile = useMobileSession();
+  const [reviewing, setReviewing] = useState(false);
+  const mistakes = useMemo(() => game ? reviewPositions(game) : [], [game]);
   const [plyIdx, setPlyIdx] = useState(0); // 0..plies.length (where plies.length is final board!)
   const [orientation, setOrientation] = useState<'white' | 'black'>('white');
   const [showArrows, setShowArrows] = useState(true);
@@ -204,6 +207,7 @@ export const GameAnalyzerPage: React.FC<GameAnalyzerPageProps> = ({
   };
 
   useEffect(() => {
+    setReviewing(false);
     loadGame();
   }, [gameId, initialPly]);
 
@@ -245,6 +249,7 @@ export const GameAnalyzerPage: React.FC<GameAnalyzerPageProps> = ({
 
   // Keyboard arrow stepping on desktop (supports stepping smoothly inside explored variations too!)
   useEffect(() => {
+    if (reviewing) return;
     const onKey = (e: KeyboardEvent) => {
       if (!game) return;
       const tag = (document.activeElement?.tagName || '').toUpperCase();
@@ -259,7 +264,7 @@ export const GameAnalyzerPage: React.FC<GameAnalyzerPageProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [game, sandboxIdx, sandboxLine.length]);
+  }, [game, sandboxIdx, sandboxLine.length, reviewing]);
 
   const finalFen = useMemo(() => {
     if (!game || !game.plies.length) return new Chess().fen();
@@ -670,6 +675,21 @@ export const GameAnalyzerPage: React.FC<GameAnalyzerPageProps> = ({
     return <div className="p-6 text-sm text-slate-400">Loading game studio…</div>;
   }
 
+  if (reviewing && mistakes.length) {
+    return <MistakeReview positions={mistakes} theme={boardTheme} mobile={mobile}
+      onExit={() => setReviewing(false)} />;
+  }
+
+  const reviewButton = game.analysis_status === 'done' && (
+    mistakes.length ? (
+      <button type="button" onClick={() => setReviewing(true)}
+        className="inline-flex items-center justify-center gap-2 bg-emerald-400 text-slate-950 hover:bg-emerald-300 font-semibold rounded-xl px-3.5 py-2.5 text-sm">
+        <RotateCw size={15} />Learn from your mistakes
+        <span className="rounded-md bg-black/10 px-1.5 text-xs tabular-nums">{mistakes.length}</span>
+      </button>
+    ) : <span className="text-xs text-slate-400">No mistakes to replay</span>
+  );
+
   const jumpToPosition = (index: number, impact = false) => {
     clearSandbox();
     setAgentOverlay(null);
@@ -814,6 +834,7 @@ export const GameAnalyzerPage: React.FC<GameAnalyzerPageProps> = ({
           </div>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
+          {!mobile && reviewButton}
           {game.analysis_status !== 'done' && (
             <button
               type="button"
@@ -1012,6 +1033,7 @@ export const GameAnalyzerPage: React.FC<GameAnalyzerPageProps> = ({
   );
   const studio = (
     <div className="flex-1 min-w-0 px-3 sm:px-0 lg:pl-1.5 flex flex-col gap-3 lg:h-[calc(100dvh-5.5rem)] lg:overflow-y-auto">
+      {mobile && reviewButton}
       {/* Chess.com-Style Landed Move Review Banner */}
       {activeMoveBadge && (() => {
         const vis = MOVE_BADGE_VISUALS[activeMoveBadge.kind];
@@ -1700,6 +1722,7 @@ export const GameAnalyzerPage: React.FC<GameAnalyzerPageProps> = ({
       return badge && ['blunder', 'miss', 'mistake', 'inaccuracy', 'great', 'brilliant'].includes(badge.kind);
     }) : -1;
     const atEnd = plyIdx === game.plies.length;
+    const offerReview = atEnd && mistakes.length > 0 && !showShap && !sandboxFen;
     const visual = activeMoveBadge && MOVE_BADGE_VISUALS[activeMoveBadge.kind];
     return (
       <MobileSession
@@ -1727,13 +1750,20 @@ export const GameAnalyzerPage: React.FC<GameAnalyzerPageProps> = ({
           <div className="grid grid-cols-[1fr_1fr_2fr] gap-2">
             <button className="surface-2 grid place-items-center" aria-label="Previous move"
               disabled={!sandboxFen && plyIdx === 0} onClick={stepBack}><ChevronLeft /></button>
-            <button className="surface-2 grid place-items-center" aria-label="Next move"
-              disabled={sandboxFen ? sandboxIdx === sandboxLine.length - 1 : atEnd}
-              onClick={stepForward}><ChevronRight /></button>
-            <button className="bg-emerald-400 text-slate-950 font-semibold"
-              onClick={() => showShap ? setShowShap(false) : sandboxFen ? clearSandbox() : jump(nextKey >= 0 ? nextKey + 1 : atEnd ? 0 : game.plies.length)}>
-              {showShap ? 'Hide impact' : sandboxFen ? 'Return to game' : nextKey >= 0 ? 'Next key move' : atEnd ? 'Restart' : 'Go to end'}
-            </button>
+            {offerReview ? <>
+              <button className="surface-2 grid place-items-center" aria-label="Restart game review"
+                onClick={() => jump(0)}><ChevronFirst /></button>
+              <button className="bg-emerald-400 text-slate-950 font-semibold leading-tight px-1"
+                onClick={() => setReviewing(true)}>Learn from your mistakes</button>
+            </> : <>
+              <button className="surface-2 grid place-items-center" aria-label="Next move"
+                disabled={sandboxFen ? sandboxIdx === sandboxLine.length - 1 : atEnd}
+                onClick={stepForward}><ChevronRight /></button>
+              <button className="bg-emerald-400 text-slate-950 font-semibold"
+                onClick={() => showShap ? setShowShap(false) : sandboxFen ? clearSandbox() : jump(nextKey >= 0 ? nextKey + 1 : atEnd ? 0 : game.plies.length)}>
+                {showShap ? 'Hide impact' : sandboxFen ? 'Return to game' : nextKey >= 0 ? 'Next key move' : atEnd ? 'Restart' : 'Go to end'}
+              </button>
+            </>}
           </div>
         }
       />

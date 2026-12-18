@@ -6,6 +6,8 @@ Pavlov is a self-hosted chess trainer for desktop and mobile. It imports your ga
 
 Open Game Studio and select a move in the Coach Brief. Hover over a linked observation for the supporting numbers, or tap it on mobile. Standout moves show the resulting board. Suggestions take you back to the decision. A piece comparison opens Piece Impact and shows how much each piece contributed relative to its usual material value.
 
+Select **Learn from your mistakes** in Game Studio to replay your inaccuracies, mistakes, misses and blunders in order. On mobile, open **Analysis & coach** to start. Try a better move, ask for a hint or reveal the solution. At the end you can retry any positions you needed help with.
+
 Stockfish evaluates the position. Maia predicts moves a player at a given rating might choose. When Maia’s first choice costs at least eight percentage points of estimated winning chances, the chart marks the position with a diamond. Insights tracks how often you chose Stockfish’s move, Maia’s move or an alternative.
 
 ## Train
